@@ -12,6 +12,7 @@ using Content.Shared.Actions;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Throwing;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -22,7 +23,7 @@ using Robust.Shared.Timing;
 namespace Content.Goobstation.Shared.Fishing.Systems;
 
 /// <summary>
-/// This handles... da fish
+/// Manages fishing actions and cast progress.
 /// </summary>
 public abstract class SharedFishingSystem : EntitySystem
 {
@@ -31,6 +32,7 @@ public abstract class SharedFishingSystem : EntitySystem
     [Dependency] protected readonly ThrowingSystem Throwing = default!;
     [Dependency] protected readonly SharedTransformSystem Xform = default!;
     [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!; // #Forge-Change
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
 
@@ -58,7 +60,6 @@ public abstract class SharedFishingSystem : EntitySystem
 
         SubscribeLocalEvent<FishingRodComponent, EntityTerminatingEvent>(OnRodTerminating);
         SubscribeLocalEvent<FishingLureComponent, EntityTerminatingEvent>(OnLureTerminating);
-        SubscribeLocalEvent<ActiveFishingSpotComponent, EntityTerminatingEvent>(OnSpotTerminating);
     }
 
     public override void Update(float frameTime)
@@ -76,80 +77,66 @@ public abstract class SharedFishingSystem : EntitySystem
         var activeFishers = EntityQueryEnumerator<ActiveFisherComponent>();
         while (activeFishers.MoveNext(out var fisher, out var fisherComp))
         {
-            // Get fishing rod, then float, then spot... ReCurse.
+            // #Forge-Change: Each cast keeps its progress on the lure, including at a mapped spot.
             if (TerminatingOrDeleted(fisherComp.FishingRod) ||
                 !FishRodQuery.TryComp(fisherComp.FishingRod, out var fishingRodComp) ||
-                TerminatingOrDeleted(fishingRodComp.FishingLure) ||
-                !FishLureQuery.TryComp(fishingRodComp.FishingLure, out var fishingFloatComp) ||
-                TerminatingOrDeleted(fishingFloatComp.AttachedEntity) ||
-                !ActiveFishSpotQuery.TryComp(fishingFloatComp.AttachedEntity, out var activeSpotComp))
+                fishingRodComp.FishingLure is not { } lure || TerminatingOrDeleted(lure) ||
+                !ActiveFishSpotQuery.TryComp(lure, out var activeSpotComp))
                 continue;
-
-            var fishRod = fisherComp.FishingRod;
-            var fishSpot = fishingFloatComp.AttachedEntity.Value;
 
             fisherComp.TotalProgress ??= fishingRodComp.StartingProgress;
             fisherComp.NextStruggle ??= Timing.CurTime + TimeSpan.FromSeconds(fishingRodComp.StartingStruggleTime);
 
-            // Fish fighting logic
             CalculateFightingTimings((fisher, fisherComp), activeSpotComp);
 
             switch (fisherComp.TotalProgress)
             {
                 case < 0f:
-                    // It's over
                     _popup.PopupEntity(Loc.GetString("fishing-progress-fail"), fisher, fisher);
-                    StopFishing((fishRod, fishingRodComp), fisher);
+                    StopFishing((fisherComp.FishingRod, fishingRodComp), fisher);
                     continue;
 
                 case >= 1f:
                     if (activeSpotComp.Fish != null)
                     {
-                        ThrowFishReward(activeSpotComp.Fish.Value, fishSpot, fisher);
+                        ThrowFishReward(activeSpotComp.Fish.Value, lure, fisher);
                         _popup.PopupEntity(Loc.GetString("fishing-progress-success"), fisher, fisher);
                     }
 
-                    StopFishing((fishRod, fishingRodComp), fisher);
+                    StopFishing((fisherComp.FishingRod, fishingRodComp), fisher);
                     break;
             }
         }
 
-        var fishingSpots = EntityQueryEnumerator<ActiveFishingSpotComponent>();
-        while (fishingSpots.MoveNext(out var activeSpotComp))
+        // #Forge-Change-Start: The lure is the source of the bite and its sound.
+        var pendingCasts = EntityQueryEnumerator<ActiveFishingSpotComponent, FishingLureComponent>();
+        while (pendingCasts.MoveNext(out var lure, out var cast, out var lureComp))
         {
-            if (currentTime < activeSpotComp.FishingStartTime || activeSpotComp.IsActive || activeSpotComp.FishingStartTime == null)
+            if (cast.IsActive || cast.FishingStartTime is not { } biteTime || currentTime < biteTime)
                 continue;
 
-            // Trigger start of the fishing process
-            if (TerminatingOrDeleted(activeSpotComp.AttachedFishingLure))
+            var rod = lureComp.FishingRod;
+            if (TerminatingOrDeleted(rod) ||
+                !FishRodQuery.TryComp(rod, out var rodComp) || rodComp.FishingLure != lure)
                 continue;
 
-            // Get fishing lure, then rod, then player... ReCurse.
-            if (!FishLureQuery.TryComp(activeSpotComp.AttachedFishingLure, out var fishingFloatComp) ||
-                TerminatingOrDeleted(fishingFloatComp.FishingRod) ||
-                !FishRodQuery.TryComp(fishingFloatComp.FishingRod, out var fishRodComp))
-                continue;
-
-            var fishRod = fishingFloatComp.FishingRod;
-
-            if (TerminatingOrDeleted(fishingFloatComp.FishingRod))
-                continue;
-
-            var fisher = Transform(fishingFloatComp.FishingRod).ParentUid;
-
-            if (!Exists(fisher) || TerminatingOrDeleted(fisher))
+            var fisher = Transform(rod).ParentUid;
+            if (TerminatingOrDeleted(fisher))
                 continue;
 
             var activeFisher = EnsureComp<ActiveFisherComponent>(fisher);
-            activeFisher.FishingRod = fishRod;
-            activeFisher.ProgressPerUse *= fishRodComp.Efficiency;
-            activeFisher.TotalProgress = fishRodComp.StartingProgress;
-            activeFisher.NextStruggle = Timing.CurTime + TimeSpan.FromSeconds(fishRodComp.StartingStruggleTime); // Compensate ping for 0.3 seconds
+            activeFisher.FishingRod = rod;
+            activeFisher.ProgressPerUse *= rodComp.Efficiency;
+            activeFisher.TotalProgress = rodComp.StartingProgress;
+            activeFisher.NextStruggle = currentTime + TimeSpan.FromSeconds(rodComp.StartingStruggleTime);
 
-            // Predicted because it works like 99.9% of the time anyway.
             _popup.PopupPredicted(Loc.GetString("fishing-progress-start"), fisher, fisher);
-            activeSpotComp.IsActive = true;
+            cast.IsActive = true;
+
+            if (Net.IsServer)
+                _audio.PlayPvs(lureComp.BiteSound, Transform(lure).Coordinates);
         }
+        // #Forge-Change-End
 
         var fishingLures = EntityQueryEnumerator<FishingLureComponent, TransformComponent>();
         while (fishingLures.MoveNext(out var fishingLure, out var lureComp, out var xform))
@@ -174,16 +161,13 @@ public abstract class SharedFishingSystem : EntitySystem
                 !_hands.IsHolding(fisher, lureComp.FishingRod) ||
                 !HasComp<ActorComponent>(fisher))
             {
-                var rod = (lureComp.FishingRod, fishingRodComp);
-                StopFishing(rod, fisher);
-                ToggleFishingActions(rod, fisher, false);
+                StopFishing((lureComp.FishingRod, fishingRodComp), fisher); // #Forge-Change
             }
         }
     }
 
     /// <summary>
-    /// if AddPulling is true, we ADD Pulling action and REMOVE Throwing action.
-    /// Basically true if we start, and false if we end.
+    /// Switches the rod between casting and retrieving the lure.
     /// </summary>
     private void ToggleFishingActions(Entity<FishingRodComponent> ent, EntityUid fisher, bool addPulling)
     {
@@ -205,99 +189,53 @@ public abstract class SharedFishingSystem : EntitySystem
     protected abstract void CalculateFightingTimings(Entity<ActiveFisherComponent> fisher, ActiveFishingSpotComponent activeSpotComp);
 
     /// <summary>
-    /// Server-side only, sets up fishing float and throws it
+    /// Spawns and casts the lure on the server.
     /// </summary>
     protected abstract void SetupFishingFloat(Entity<FishingRodComponent> fishingRod, EntityUid player, EntityCoordinates target);
 
     /// <summary>
-    /// Server-side only, spawns a fish and throws it to our player!
+    /// Spawns the catch on the server and throws it toward the player.
     /// </summary>
     protected abstract void ThrowFishReward(EntProtoId fishId, EntityUid fishSpot, EntityUid target);
 
-    /// <summary>
-    /// Reels the fishing rod back and stops fishing progress if arguments are passed to it.
-    /// </summary>
-    private void StopFishing(
-        Entity<FishingRodComponent> fishingRod,
-        EntityUid? fisher)
+    // #Forge-Change-Start: Deleting the lure also releases the active cast.
+    private void StopFishing(Entity<FishingRodComponent> rod, EntityUid? fisher)
     {
-        var nullOrDeleted =
-            fishingRod.Comp.FishingLure == null || TerminatingOrDeleted(fishingRod.Comp.FishingLure.Value);
+        if (rod.Comp.FishingLure is not { } lure)
+            return;
 
-        if (!nullOrDeleted && FishLureQuery.TryComp(fishingRod.Comp.FishingLure, out var lureComp) &&
-            !TerminatingOrDeleted(lureComp.AttachedEntity) &&
-            ActiveFishSpotQuery.TryComp(lureComp.AttachedEntity, out var activeSpotComp))
-            RemCompDeferred(lureComp.AttachedEntity.Value, activeSpotComp);
-
-        if (!nullOrDeleted && Net.IsServer)
-            QueueDel(fishingRod.Comp.FishingLure);
-
-        if (Exists(fisher) && !TerminatingOrDeleted(fisher) && FisherQuery.TryComp(fisher, out var fisherComp))
+        // Clear ownership first so the terminating lure cannot stop a later cast.
+        rod.Comp.FishingLure = null;
+        if (Net.IsServer)
         {
-            RemCompDeferred(fisher.Value, fisherComp);
-
-            ToggleFishingActions(fishingRod, fisher.Value, false);
+            Dirty(rod);
+            if (!TerminatingOrDeleted(lure))
+                QueueDel(lure);
         }
 
-        fishingRod.Comp.FishingLure = null;
-    }
-
-    #region Terminating Events
-
-    private void OnRodTerminating(Entity<FishingRodComponent> ent, ref EntityTerminatingEvent args)
-    {
-        TryStopFishing(ent);
-    }
-
-    private void OnLureTerminating(Entity<FishingLureComponent> ent, ref EntityTerminatingEvent args)
-    {
-        TryStopFishing(ent);
-    }
-
-    private void OnSpotTerminating(Entity<ActiveFishingSpotComponent> ent, ref EntityTerminatingEvent args)
-    {
-        TryStopFishing(ent);
-    }
-
-    #endregion
-
-    #region Deletion Helpers
-
-    /// <summary>
-    /// Stops fishing by taking only the Fishing rod as an argument.
-    /// </summary>
-    private void TryStopFishing(Entity<FishingRodComponent> rod)
-    {
-        var player = Transform(rod).ParentUid;
-        StopFishing(rod, player);
-    }
-
-    /// <summary>
-    /// Stops fishing by taking only the Fishing lure as an argument.
-    /// </summary>
-    private void TryStopFishing(Entity<FishingLureComponent> lure)
-    {
-        if (!FishRodQuery.TryComp(lure.Comp.FishingRod, out var rodComp))
+        if (fisher is not { } player || TerminatingOrDeleted(player))
             return;
 
-        TryStopFishing((lure.Comp.FishingRod, rodComp));
+        if (FisherQuery.TryComp(player, out var activeFisher) && activeFisher.FishingRod == rod.Owner)
+            RemCompDeferred(player, activeFisher);
+
+        ToggleFishingActions(rod, player, false);
     }
 
-    /// <summary>
-    /// Stops fishing by taking only the Active spot as an argument.
-    /// </summary>
-    private void TryStopFishing(Entity<ActiveFishingSpotComponent> spot)
+    private void OnRodTerminating(Entity<FishingRodComponent> rod, ref EntityTerminatingEvent args)
     {
-        if (!FishLureQuery.TryComp(spot.Comp.AttachedFishingLure, out var lureComp))
-            return;
-
-        if (!FishRodQuery.TryComp(lureComp.FishingRod, out var rodComp))
-            return;
-
-        TryStopFishing((lureComp.FishingRod, rodComp));
+        StopFishing(rod, Transform(rod).ParentUid);
     }
 
-    #endregion
+    private void OnLureTerminating(Entity<FishingLureComponent> lure, ref EntityTerminatingEvent args)
+    {
+        var rod = lure.Comp.FishingRod;
+        if (!FishRodQuery.TryComp(rod, out var rodComp) || rodComp.FishingLure != lure.Owner)
+            return;
+
+        StopFishing((rod, rodComp), Transform(rod).ParentUid);
+    }
+    // #Forge-Change-End
 
     #region Event Handling
 
@@ -327,37 +265,29 @@ public abstract class SharedFishingSystem : EntitySystem
         var player = args.Performer;
         var (uid, component) = ent;
 
-        if (component.FishingLure == null)
+        if (component.FishingLure is not { } lure)
         {
-            ToggleFishingActions(ent, player, true);
+            ToggleFishingActions(ent, player, false); // #Forge-Change: Restore casting if the lure is already gone.
             args.Handled = true;
             return;
         }
 
         _popup.PopupPredicted(Loc.GetString("fishing-rod-remove-lure", ("ent", Name(uid))), uid, uid);
 
-        if (!FishLureQuery.TryComp(component.FishingLure, out var lureComp))
-            return;
-
-        if (lureComp.AttachedEntity != null && Exists(lureComp.AttachedEntity))
+        // #Forge-Change: A fishing spot stays in place. Retrieving a hooked object still pulls it toward the caster.
+        if (!ActiveFishSpotQuery.HasComp(lure) && FishLureQuery.TryComp(lure, out var lureComp) &&
+            lureComp.AttachedEntity is { } attachedEnt && !TerminatingOrDeleted(attachedEnt))
         {
-            // TODO: so this kinda just lets you pull anything right up to you, it should instead just apply an impulse in your direction modfiied by the weight of the player vs the object
-            // Also we need to autoreel/snap the line if the player gets too far away
-            // Also we should probably PVS override the lure if the rod is in PVS, and vice versa to stop the joint visuals from popping in/out
-            var attachedEnt = lureComp.AttachedEntity.Value;
             var targetCoords = Xform.GetMapCoordinates(Transform(attachedEnt));
             var playerCoords = Xform.GetMapCoordinates(Transform(player));
-            var rand = new Random((int) Timing.CurTick.Value); // evil random prediction hack
 
-            // Calculate throw direction
-            var direction = (playerCoords.Position - targetCoords.Position) * rand.NextFloat(0.2f, 0.85f);
-
-            // Yeet
+            // Use the same random factor on the server and the predicting client.
+            var random = new Random((int) Timing.CurTick.Value);
+            var direction = (playerCoords.Position - targetCoords.Position) * random.NextFloat(0.2f, 0.85f);
             Throwing.TryThrow(attachedEnt, direction, 4f, player);
         }
 
         StopFishing(ent, player);
-        ToggleFishingActions(ent, player, false);
         args.Handled = true;
     }
 

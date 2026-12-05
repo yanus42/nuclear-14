@@ -1926,6 +1926,7 @@
 #  Water
 - type: tile
   id: WaterRiver
+  fishable: true # Forge-Change
   name: tiles-river-water
   sprite: /Textures/_Nuclear14/Tiles/riverwater.png
   variants: 32
@@ -1943,6 +1944,7 @@
 
 - type: tile
   id: WaterDeep
+  fishable: true # Forge-Change
   name: tiles-water-deep
   sprite: /Textures/_Nuclear14/Tiles/ms13/Water/water_deep.png
   friction: 0.01
@@ -1958,6 +1960,7 @@
 
 - type: tile
   id: WaterMedium
+  fishable: true # Forge-Change
   name: tiles-water-medium
   sprite: /Textures/_Nuclear14/Tiles/ms13/Water/water_medium.png
   friction: 0.01
@@ -1973,6 +1976,7 @@
 
 - type: tile
   id: WaterShallow
+  fishable: true # Forge-Change
   name: tiles-water-shallow
   sprite: /Textures/_Nuclear14/Tiles/ms13/Water/water_shallow.png
   friction: 0.01

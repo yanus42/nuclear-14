@@ -13,10 +13,14 @@ using Content.Goobstation.Shared.Fishing.Components;
 using Content.Goobstation.Shared.Fishing.Systems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
+using Content.Shared.Maps;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Physics;
+using Content.Shared.Tag;
+using Content.Shared.Throwing;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
@@ -26,65 +30,120 @@ namespace Content.Goobstation.Server.Fishing;
 
 public sealed class FishingSystem : SharedFishingSystem
 {
-    // Here we calculate the start of fishing, because apparently StartCollideEvent
-    // works janky on clientside so we can't predict when fishing starts.
     [Dependency] private readonly IComponentFactory _compFactory = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly PhysicsSystem _physics = default!;
+    [Dependency] private readonly ITileDefinitionManager _tiles = default!;
+    [Dependency] private readonly TagSystem _tags = default!;
+
+    // #Forge-Change: Open-water casts use the same loot and bite timing as Corvax fishing spots.
+    private static readonly EntProtoId<FishingSpotComponent> OpenWaterSpot = "N14FishingSpot";
+    private static readonly ProtoId<TagPrototype> FishableWater = "FishableWater";
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<FishingLureComponent, StartCollideEvent>(OnFloatCollide);
+        SubscribeLocalEvent<FishingLureComponent, LandEvent>(OnFloatLand); // #Forge-Change
         SubscribeLocalEvent<FishingRodComponent, UseInHandEvent>(OnFishingInteract);
     }
 
-    #region Event handling
-
-    private void OnFloatCollide(Entity<FishingLureComponent> ent, ref StartCollideEvent args)
+    // #Forge-Change-Start: Both landing in water and hitting a mapped spot start the same cast.
+    private void OnFloatCollide(Entity<FishingLureComponent> lure, ref StartCollideEvent args)
     {
-        // TODO:  make it so this can collide with any unacnchored objects (items, mobs, etc) but not the player casting it (get parent of rod?)
-        // Fishing spot logic
-        var attachedEnt = args.OtherEntity;
-
-        if (HasComp<ActiveFishingSpotComponent>(attachedEnt))
+        if (lure.Comp.AttachedEntity != null || ActiveFishSpotQuery.HasComp(lure))
             return;
 
-        if (!FishSpotQuery.TryComp(attachedEnt, out var spotComp))
+        var target = args.OtherEntity;
+        if (FishSpotQuery.TryComp(target, out var settings))
         {
-            if (args.OtherBody.BodyType == BodyType.Static)
-                return;
-
-            Anchor(ent, attachedEnt);
+            FishAtMappedSpot(lure, (target, settings));
             return;
         }
 
-        // Anchor fishing float on an entity
-        Anchor(ent, attachedEnt);
+        if (args.OtherBody.BodyType != BodyType.Static)
+            AttachLure(lure, target);
+    }
 
-        // Currently we don't support multiple loots from this
-        var sysRandom = new Random(_random.Next());
-        var fish = spotComp.FishList.GetSpawns(sysRandom, EntityManager, _proto).First();
+    private void OnFloatLand(Entity<FishingLureComponent> lure, ref LandEvent args)
+    {
+        if (lure.Comp.AttachedEntity != null || ActiveFishSpotQuery.HasComp(lure) ||
+            !FishRodQuery.TryComp(lure.Comp.FishingRod, out var rod) || rod.FishingLure != lure.Owner)
+            return;
 
-        // Get fish difficulty
+        var xform = Transform(lure);
+        if (!TryFindFishingSurface(xform.Coordinates, out var tile, out var mappedSpot))
+            return;
+
+        // Open-water lures are anchored to the grid. Mapped lures are children of their spot.
+        if (Comp<MapGridComponent>(tile.GridUid).GetAnchoredEntities(tile.GridIndices).Any(entity => ActiveFishSpotQuery.HasComp(entity)))
+            return;
+
+        if (mappedSpot is { } spot)
+        {
+            FishAtMappedSpot(lure, spot);
+            return;
+        }
+
+        if (!_proto.Index(OpenWaterSpot).TryGetComponent(out FishingSpotComponent? settings, _compFactory) ||
+            !Xform.AnchorEntity((lure.Owner, xform)))
+            return;
+
+        RemComp<ItemComponent>(lure);
+        RemComp<PullableComponent>(lure);
+        StartFishing(lure, settings);
+    }
+
+    private bool TryFindFishingSurface(EntityCoordinates coordinates, out TileRef tile, out Entity<FishingSpotComponent>? spot)
+    {
+        spot = null;
+        tile = default;
+        if (!coordinates.TryGetTileRef(out var tileRef) || !TryComp(tileRef.Value.GridUid, out MapGridComponent? grid))
+            return false;
+
+        tile = tileRef.Value;
+        var water = tile.GetContentTileDefinition(_tiles).Fishable;
+        foreach (var anchored in grid.GetAnchoredEntities(tile.GridIndices))
+        {
+            if (FishSpotQuery.TryComp(anchored, out var settings))
+                spot = (anchored, settings);
+            else if (_tags.HasTag(anchored, FishableWater))
+                water = true;
+        }
+
+        return water || spot.HasValue;
+    }
+
+    private void FishAtMappedSpot(Entity<FishingLureComponent> lure, Entity<FishingSpotComponent> spot)
+    {
+        var children = Transform(spot).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (ActiveFishSpotQuery.HasComp(child))
+                return;
+        }
+
+        AttachLure(lure, spot);
+        StartFishing(lure, spot.Comp);
+    }
+
+    private void StartFishing(EntityUid lure, FishingSpotComponent settings)
+    {
+        var random = new Random(_random.Next());
+        var fish = settings.FishList.GetSpawns(random, EntityManager, _proto).First();
         _proto.Index(fish).TryGetComponent(out FishComponent? fishComp, _compFactory);
 
-        // Assign things that depend on the fish
-        var activeFishSpot = EnsureComp<ActiveFishingSpotComponent>(attachedEnt);
-        activeFishSpot.Fish = fish;
-        activeFishSpot.FishDifficulty = fishComp?.FishDifficulty ?? FishComponent.DefaultDifficulty;
+        var activeSpot = EnsureComp<ActiveFishingSpotComponent>(lure);
+        activeSpot.Fish = fish;
+        activeSpot.FishDifficulty = fishComp?.FishDifficulty ?? FishComponent.DefaultDifficulty;
 
-        // Assign things that depend on the spot
-        var time = spotComp.FishDefaultTimer + _random.NextFloat(-spotComp.FishTimerVariety, spotComp.FishTimerVariety);
-        activeFishSpot.FishingStartTime = Timing.CurTime + TimeSpan.FromSeconds(time);
-        activeFishSpot.AttachedFishingLure = ent;
-
-        // Declares war on prediction
-        Dirty(attachedEnt, activeFishSpot);
-        Dirty(ent);
+        var delay = settings.FishDefaultTimer + _random.NextFloat(-settings.FishTimerVariety, settings.FishTimerVariety);
+        activeSpot.FishingStartTime = Timing.CurTime + TimeSpan.FromSeconds(delay);
+        Dirty(lure, activeSpot);
     }
+    // #Forge-Change-End
 
     private void OnFishingInteract(EntityUid uid, FishingRodComponent component, UseInHandEvent args)
     {
@@ -92,12 +151,12 @@ public sealed class FishingSystem : SharedFishingSystem
             return;
 
         fisherComp.TotalProgress += fisherComp.ProgressPerUse * component.Efficiency;
-        Dirty(args.User, fisherComp); // That's a bit evil, but we want to keep numbers real.
+        Dirty(args.User, fisherComp);
 
         args.Handled = true;
     }
 
-    private void Anchor(Entity<FishingLureComponent> ent, EntityUid attachedEnt)
+    private void AttachLure(Entity<FishingLureComponent> ent, EntityUid attachedEnt) // #Forge-Change
     {
         var spotPosition = Xform.GetWorldPosition(attachedEnt);
         Xform.SetWorldPosition(ent, spotPosition);
@@ -105,11 +164,10 @@ public sealed class FishingSystem : SharedFishingSystem
         _physics.SetLinearVelocity(ent, Vector2.Zero);
         _physics.SetAngularVelocity(ent, 0f);
         ent.Comp.AttachedEntity = attachedEnt;
+        Dirty(ent); // #Forge-Change: Replicate attachments outside fishing spots as well.
         RemComp<ItemComponent>(ent);
         RemComp<PullableComponent>(ent);
     }
-
-    #endregion
 
     protected override void SetupFishingFloat(Entity<FishingRodComponent> fishingRod, EntityUid player, EntityCoordinates target)
     {
@@ -121,34 +179,37 @@ public sealed class FishingSystem : SharedFishingSystem
         component.FishingLure = fishFloat;
         Dirty(uid, component);
 
-        // Calculate throw direction
         var direction = targetCoords.Position - playerCoords.Position;
         if (direction == Vector2.Zero)
-            direction = Vector2.UnitX; // If the user somehow manages to click directly in the center of themself, just toss it to the right i guess.
+            direction = Vector2.UnitX; // Keep a valid direction when targeting the caster.
 
-        // Yeet
-        Throwing.TryThrow(fishFloat, direction, 15f, player, 2f, null, true);
-
-        // Set up lure component
+        // #Forge-Change: The landing handler needs the rod before the throw starts.
         var fishLureComp = EnsureComp<FishingLureComponent>(fishFloat);
         fishLureComp.FishingRod = uid;
         Dirty(fishFloat, fishLureComp);
 
-        // Rope visuals
         var visuals = EnsureComp<JointVisualsComponent>(fishFloat);
         visuals.Sprite = component.RopeSprite;
         visuals.OffsetA = component.RopeLureOffset;
         visuals.OffsetB = component.RopeUserOffset;
         visuals.Target = uid;
+
+        // #Forge-Change: A water cast lands near the cursor instead of sliding there after landing.
+        // Slow short casts enough to keep them airborne until they reach the target tile.
+        var waterCast = TryFindFishingSurface(target, out _, out _);
+        var speed = waterCast ? Math.Min(15f, direction.Length() / (2f * ThrowingSystem.MinFlyTime)) : 15f;
+        Throwing.TryThrow(fishFloat, direction, speed, player, 2f, compensateFriction: !waterCast);
     }
 
     protected override void ThrowFishReward(EntProtoId fishId, EntityUid fishSpot, EntityUid target)
     {
         var position = Transform(fishSpot).Coordinates;
         var fish = Spawn(fishId, position);
-        // Throw da fish back to the player because it looks funny
         var direction = Xform.GetWorldPosition(target) - Xform.GetWorldPosition(fish);
         var length = direction.Length();
+        if (length == 0f) // #Forge-Change: Leave the catch in place if the caster stands on the lure.
+            return;
+
         var distance = Math.Clamp(length, 0.5f, 15f);
         direction *= distance / length;
 

@@ -9,19 +9,17 @@ using Robust.Shared.Prototypes;
 namespace Content.Goobstation.Shared.Fishing.Components;
 
 /// <summary>
-/// Dynamic component, that is assigned to active fishing spots that are currently waiting for da fish.
+/// Tracks the catch and bite time on the lure until the cast ends.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ActiveFishingSpotComponent : Component
 {
-    [ViewVariables, AutoNetworkedField]
-    public EntityUid? AttachedFishingLure;
-
+    // #Forge-Change: The component owner is the lure.
     [DataField, AutoNetworkedField]
     public TimeSpan? FishingStartTime;
 
     /// <summary>
-    /// If true, someone is pulling fish out of this spot.
+    /// Whether the fish has bitten and can be reeled in.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool IsActive;
@@ -33,5 +31,5 @@ public sealed partial class ActiveFishingSpotComponent : Component
     /// Fish that we're currently trying to catch
     /// </summary>
     [DataField]
-    public EntProtoId? Fish; // not networked because useless for client
+    public EntProtoId? Fish; // The server selects and spawns the catch.
 }

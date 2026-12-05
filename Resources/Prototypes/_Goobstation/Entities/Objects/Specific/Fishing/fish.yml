@@ -469,6 +469,11 @@
     state: icon
   - type: Item
     sprite: Corvax/Mobs/Fish/anglerfish
+  - type: PointLight # Forge-Change: Keep the anglerfish lure lit after it is caught.
+    color: "#FFE5A6"
+    radius: 1.25
+    energy: 0.3
+    offset: "-0.22,0.28"
 
 - type: entity
   id: FishFugu

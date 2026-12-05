@@ -40,6 +40,9 @@ namespace Content.Shared.Maps
 
         [DataField("edgeSpritePriority")] public int EdgeSpritePriority { get; private set; } = 0;
 
+        // #Forge-Change: Lets bare water tiles accept a lure without a mapped fishing spot.
+        [DataField] public bool Fishable { get; private set; }
+
         [DataField("isSubfloor")] public bool IsSubFloor { get; private set; }
 
         [DataField("baseTurf")]

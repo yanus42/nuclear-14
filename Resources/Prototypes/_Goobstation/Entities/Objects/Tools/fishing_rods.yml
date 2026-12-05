@@ -100,6 +100,11 @@
     sprite: _Goobstation/Objects/Specific/Fishing/fishing_lure.rsi
     size: Normal
   - type: FishingLure
+    biteSound: # Forge-Change
+      path: /Audio/_Forge/Effects/Fishing/fishing_bite.ogg
+      params:
+        referenceDistance: 3
+        maxDistance: 10
 
 - type: entity
   id: FishingLureMakeshift
