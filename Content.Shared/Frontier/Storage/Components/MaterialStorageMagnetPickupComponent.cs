@@ -17,4 +17,11 @@ public sealed partial class MaterialStorageMagnetPickupComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), DataField("magnetEnabled")]
     public bool MagnetEnabled = false;
+
+    // #Forge-Change: Allow workbenches to leave live ammunition on the ground.
+    /// <summary>
+    /// Allow the magnet to recycle live rounds as well as spent casings.
+    /// </summary>
+    [DataField]
+    public bool CollectLiveCartridges = true;
 }

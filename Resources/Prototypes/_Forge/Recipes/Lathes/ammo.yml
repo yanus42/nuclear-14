@@ -29,3 +29,43 @@
     Lead: 240
     Steel: 500
     N14Gunpowder: 240
+
+- type: latheRecipe
+  id: N14CartridgePistol9Practice
+  parent: N14CartridgePistol9
+  result: N14CartridgePistol9Practice
+
+- type: latheRecipe
+  id: N14CartridgePistol9Rubber
+  parent: N14CartridgePistol9
+  result: N14CartridgePistol9Rubber
+
+- type: latheRecipe
+  id: N14CartridgePistol10Practice
+  parent: N14CartridgePistol10
+  result: N14CartridgePistol10Practice
+
+- type: latheRecipe
+  id: N14CartridgePistol10Rubber
+  parent: N14CartridgePistol10
+  result: N14CartridgePistol10Rubber
+
+- type: latheRecipe
+  id: N14Cartridge44MagnumPractice
+  parent: N14Cartridge44Magnum
+  result: N14Cartridge44MagnumPractice
+
+- type: latheRecipe
+  id: N14Cartridge44MagnumRubber
+  parent: N14Cartridge44Magnum
+  result: N14Cartridge44MagnumRubber
+
+- type: latheRecipe
+  id: N14Cartridge45-70Practice
+  parent: N14Cartridge45-70
+  result: N14Cartridge45-70Practice
+
+- type: latheRecipe
+  id: N14Cartridge45-70Rubber
+  parent: N14Cartridge45-70
+  result: N14Cartridge45-70Rubber

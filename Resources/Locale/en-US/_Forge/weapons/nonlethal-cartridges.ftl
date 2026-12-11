@@ -1,0 +1,8 @@
+ent-N14CartridgePistol9Practice = practice cartridge (9mm)
+ent-N14CartridgePistol9Rubber = rubber cartridge (9mm)
+ent-N14CartridgePistol10Practice = practice cartridge (10mm)
+ent-N14CartridgePistol10Rubber = rubber cartridge (10mm)
+ent-N14Cartridge44MagnumPractice = practice cartridge (.44 Magnum)
+ent-N14Cartridge44MagnumRubber = rubber cartridge (.44 Magnum)
+ent-N14Cartridge45-70Practice = practice cartridge (.45-70 Gov't)
+ent-N14Cartridge45-70Rubber = rubber cartridge (.45-70 Gov't)

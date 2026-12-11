@@ -159,12 +159,16 @@
     - Magazine762PKMBox # Forge-add
     - MagazineBox762
     - SpeedLoader9
+    - N14CartridgePistol9Practice #Forge-Change
+    - N14CartridgePistol9Rubber #Forge-Change
     - N14MagazinePistol9mm
     - N14MagazineSMG9mm
     - N14MagazineSMG9mmP90 # Forge-Add
     - N14MagazineAmerican100Drum # Forge-Add
     - MagazineBox9mm
     - SpeedLoader10
+    - N14CartridgePistol10Practice #Forge-Change
+    - N14CartridgePistol10Rubber #Forge-Change
     - N14MagazinePistol10mm
     - N14MagazineSMG10mm
     - MagazineBox10mm
@@ -182,6 +186,8 @@
     - N14MagazinePistol22lr
     - MagazineBox22
     - SpeedLoader44
+    - N14Cartridge44MagnumPractice #Forge-Change
+    - N14Cartridge44MagnumRubber #Forge-Change
     - MagazineBox44
     - N14MagazinePistol44
     - N14MagazinePistol45
@@ -194,6 +200,8 @@
     - Magazine308RifleSniper # Forge-change
     - MagazineBox308
     - SpeedLoader45-70
+    - N14Cartridge45-70Practice #Forge-Change
+    - N14Cartridge45-70Rubber #Forge-Change
     - SpeedLoader45-70Tube
     - MagazineBox45-70
     - N14Cartridge50
@@ -208,6 +216,7 @@
     # Forge-Change-End
   - type: MaterialStorageMagnetPickup
     magnetEnabled: True
+    collectLiveCartridges: false #Forge-Change
     range: 1.25
 
 - type: entity

@@ -1,0 +1,8 @@
+ent-N14CartridgePistol9Practice = учебный патрон (9 мм)
+ent-N14CartridgePistol9Rubber = патрон с резиновой пулей (9 мм)
+ent-N14CartridgePistol10Practice = учебный патрон (10 мм)
+ent-N14CartridgePistol10Rubber = патрон с резиновой пулей (10 мм)
+ent-N14Cartridge44MagnumPractice = учебный патрон (.44 Magnum)
+ent-N14Cartridge44MagnumRubber = патрон с резиновой пулей (.44 Magnum)
+ent-N14Cartridge45-70Practice = учебный патрон (.45-70 Gov't)
+ent-N14Cartridge45-70Rubber = патрон с резиновой пулей (.45-70 Gov't)

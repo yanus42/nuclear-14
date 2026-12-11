@@ -1,0 +1,65 @@
+- type: entity
+  id: N14CartridgePistol9Practice
+  parent: N14CartridgePistol9
+  name: practice cartridge (9mm)
+  components: &practiceRound
+  - type: CartridgeAmmo
+    proto: BaseBulletPractice
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - state: tip
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#dbdbdb"
+
+- type: entity
+  id: N14CartridgePistol9Rubber
+  parent: N14CartridgePistol9
+  name: rubber cartridge (9mm)
+  components: &rubberRound
+  - type: CartridgeAmmo
+    proto: BaseBulletRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - state: tip
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#43c4f7"
+
+- type: entity
+  id: N14CartridgePistol10Practice
+  parent: N14CartridgePistol10
+  name: practice cartridge (10mm)
+  components: *practiceRound
+
+- type: entity
+  id: N14CartridgePistol10Rubber
+  parent: N14CartridgePistol10
+  name: rubber cartridge (10mm)
+  components: *rubberRound
+
+- type: entity
+  id: N14Cartridge44MagnumPractice
+  parent: N14Cartridge44Magnum
+  name: practice cartridge (.44 Magnum)
+  components: *practiceRound
+
+- type: entity
+  id: N14Cartridge44MagnumRubber
+  parent: N14Cartridge44Magnum
+  name: rubber cartridge (.44 Magnum)
+  components: *rubberRound
+
+- type: entity
+  id: N14Cartridge45-70Practice
+  parent: N14Cartridge45-70
+  name: practice cartridge (.45-70 Gov't)
+  components: *practiceRound
+
+- type: entity
+  id: N14Cartridge45-70Rubber
+  parent: N14Cartridge45-70
+  name: rubber cartridge (.45-70 Gov't)
+  components: *rubberRound

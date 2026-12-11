@@ -1,5 +1,6 @@
 using Content.Shared.Frontier.Storage.Components;
 using Content.Shared.Materials;
+using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
 using Content.Shared.Examine;   // Frontier
@@ -39,7 +40,8 @@ public sealed class MaterialStorageMagnetPickupSystem : EntitySystem
 
     private void OnMagnetMapInit(EntityUid uid, MaterialStorageMagnetPickupComponent component, MapInitEvent args)
     {
-        component.NextScan = _timing.CurTime + TimeSpan.FromSeconds(1); // Need to add 1 sec to fix a weird time bug with it that make it never start the magnet
+        // #Forge-Change: Schedule the first scan relative to current time.
+        component.NextScan = _timing.CurTime + ScanDelay;
     }
 
     // Frontier, used to add the magnet toggle to the context menu
@@ -73,6 +75,7 @@ public sealed class MaterialStorageMagnetPickupSystem : EntitySystem
                         : "magnet-pickup-component-magnet-off"))));
     }
 
+    // #Forge-Change: Reschedule scans and respect the live cartridge filter.
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -81,10 +84,10 @@ public sealed class MaterialStorageMagnetPickupSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var comp, out var storage, out var xform))
         {
-            if (comp.NextScan < currentTime)
+            if (currentTime < comp.NextScan)
                 continue;
 
-            comp.NextScan += ScanDelay;
+            comp.NextScan = currentTime + ScanDelay;
 
             // Frontier - magnet disabled
             if (!comp.MagnetEnabled)
@@ -98,6 +101,9 @@ public sealed class MaterialStorageMagnetPickupSystem : EntitySystem
                     continue;
 
                 if (near == parentUid)
+                    continue;
+
+                if (!comp.CollectLiveCartridges && TryComp<CartridgeAmmoComponent>(near, out var cartridge) && !cartridge.Spent)
                     continue;
 
                 _storage.TryInsertMaterialEntity(uid, near, uid, storage);
