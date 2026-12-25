@@ -94,7 +94,7 @@ public abstract partial class SharedGunConditionSystem : EntitySystem
         }
     }
 
-    protected bool IsBroken(GunConditionComponent component) => component.Condition <= component.BrokenThreshold;
+    public static bool IsBroken(GunConditionComponent component) => component.Condition <= component.BrokenThreshold;
 
     protected float GetJamChance(GunConditionComponent component)
     {

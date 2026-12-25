@@ -6,6 +6,7 @@ using Content.Server._Forge.NPC;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared._Forge.Weapons.Ranged.Components;
 using Content.Shared._Nuclear14.NPC;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Containers.ItemSlots;
@@ -93,6 +94,10 @@ public sealed class InventoryGunTest
         await pair.CleanReturnAsync();
     }
 
+    [TestCase("N14MobRaiderPsychoRanged2", "N14WeaponPistol10mmPipe")]
+    [TestCase("N14MobRaiderBoss3", "N14WeaponSMG10mmPipe")]
+    [TestCase("N14MobRaiderBoss4", "N14WeaponSMG12mmPipe")]
+    [TestCase("N14MobRaiderSkrimisher3", "N14WeaponShotgunPipe")]
     [TestCase("N14MobRaiderSkrimisher2")]
     [TestCase("N14MobRaiderSkrimisher2", "N14WeaponShotgunDoubleBarrel", true)]
     [TestCase("N14MobEnforcerChief")]
@@ -211,9 +216,53 @@ public sealed class InventoryGunTest
             Assert.That(Ammo(gun), Is.Zero, name);
             Assert.That(entities.GetComponent<HandsComponent>(npc).ActiveHandEntity, Is.EqualTo(gun), name);
         });
+        // Let existing melee effects finish before deleting their owner and the test map.
+        await server.WaitPost(() => server.System<Content.Server.NPC.Systems.NPCSystem>().SleepNPC(npc));
         await pair.RunSeconds(1f);
         await server.WaitPost(() => server.PlayerMan.SetAttachedEntity(pair.Player!, null));
         await pair.RunTicksSync(3);
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ClearJam(bool disarm)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entities = server.EntMan;
+        EntityUid npc = default, gun = default;
+        GunConditionComponent condition = null!;
+        var reloads = server.System<NPCInventoryGunSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            npc = entities.SpawnAttachedTo("N14MobRaiderBoss3", map.GridCoords);
+            server.System<SharedGodmodeSystem>().EnableGodmode(npc);
+            Assert.That(server.System<GunSystem>().TryGetGun(npc, out gun, out _), Is.True);
+            condition = entities.GetComponent<GunConditionComponent>(gun);
+            condition.Jammed = true;
+            Assert.That(reloads.TryPlanReload(npc, out var plan), Is.True);
+            Assert.That(plan.Kind, Is.EqualTo(GunReloadKind.Unjam));
+            Assert.That(reloads.TryReload(npc, plan), Is.True);
+            Assert.That(entities.HasComponent<GunUnjammingComponent>(npc), Is.True);
+            Assert.That(condition.Jammed, Is.True);
+            if (disarm)
+                Assert.That(server.System<SharedHandsSystem>().TryDrop(npc, gun), Is.True);
+        });
+        await pair.RunSeconds(condition.UnjamTime + 0.5f);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.HasComponent<GunUnjammingComponent>(npc), Is.False);
+            Assert.That(condition.Jammed, Is.EqualTo(disarm));
+            if (disarm)
+                return;
+
+            condition.Jammed = true;
+            condition.Condition = condition.BrokenThreshold;
+            Assert.That(reloads.TryPlanReload(npc, out _), Is.False);
+        });
         await pair.CleanReturnAsync();
     }
 

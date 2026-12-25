@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.HTN.PrimitiveTasks;
+using Content.Shared._Forge.Weapons.Ranged.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Forge.NPC;
@@ -29,6 +30,13 @@ public sealed partial class NPCReloadGunOperator : HTNOperator
     {
         var uid = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         var reload = blackboard.GetValue<GunReload>(ReloadKey);
+        if (reload.Kind == GunReloadKind.Unjam)
+        {
+            // Use the weapon's own interruptible action, including its movement penalty.
+            _entities.System<NPCInventoryGunSystem>().TryReload(uid, reload);
+            return;
+        }
+
         var gun = _entities.GetComponent<NPCInventoryGunComponent>(uid);
         var delay = reload.Kind switch
         {
@@ -44,6 +52,16 @@ public sealed partial class NPCReloadGunOperator : HTNOperator
         var uid = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         var guns = _entities.System<NPCInventoryGunSystem>();
         var reload = blackboard.GetValue<GunReload>(ReloadKey);
+        if (reload.Kind == GunReloadKind.Unjam)
+        {
+            if (_entities.HasComponent<GunUnjammingComponent>(uid))
+                return HTNOperatorStatus.Continuing;
+
+            return _entities.TryGetComponent<GunConditionComponent>(reload.Gun, out var condition) && !condition.Jammed
+                ? HTNOperatorStatus.Finished
+                : HTNOperatorStatus.Failed;
+        }
+
         if (_timing.CurTime < blackboard.GetValue<TimeSpan>(ReadyKey))
             return guns.HasReloadItems(uid, reload) ? HTNOperatorStatus.Continuing : HTNOperatorStatus.Failed;
 

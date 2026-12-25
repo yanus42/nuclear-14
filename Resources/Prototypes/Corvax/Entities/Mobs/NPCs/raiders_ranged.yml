@@ -169,7 +169,7 @@
     - type: Loadout
       prototypes:
       - N14RaiderSkrimisherGear3_Shotgun
-      - N14RaiderSkrimisherGear3_ShotgunDoubleBarrel #Forge-Change-End
+      - N14RaiderSkrimisherGear3_ShotgunPipe #Forge-Change-End
 
 - type: entity
   name: рейдер
@@ -196,7 +196,7 @@
       fireRate: 1.5
     - type: Loadout
       prototypes:
-      - N14RaiderPistolGear2_9mm
+      - N14RaiderPistolGear2_10mmPipe
       - N14RaiderPistolGear2_10mm #Forge-Change-End
 
 - type: entity
@@ -211,7 +211,7 @@
     - type: Loadout
       prototypes:
       - N14RaiderPistolGear3_9mm
-      - N14RaiderPistolGear3_10mm #Forge-Change-End
+      - N14RaiderPistolGear3_10mmPipe #Forge-Change-End
 
 - type: entity
   name: рейдер
@@ -257,7 +257,7 @@
     - type: Loadout
       prototypes:
       - N14RaiderBossGear3_SMG9mm
-      - N14RaiderBossGear3_SMG10mm #Forge-Change-End
+      - N14RaiderBossGear3_SMG10mmPipe #Forge-Change-End
 
 - type: entity
   name: главарь рейдеров
@@ -271,7 +271,7 @@
       shotsPerBurst: 3
     - type: Loadout
       prototypes:
-      - N14RaiderBossGear4_SMG10mm
+      - N14RaiderBossGear4_SMG12mmPipe
       - N14RaiderBossGear4_SMG9mmCanadian #Forge-Change-End
 
 #MARK: Наёмники

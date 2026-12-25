@@ -38,17 +38,22 @@ public sealed class PistolRaiderTest
 
         await server.WaitAssertion(() =>
         {
-            foreach (var suffix in new[] { "", "2", "3", "4" })
+            var nine = ("N14WeaponPistol9mm", "N14MagazinePistol9mm");
+            var ten = ("N14WeaponPistol10mm", "N14MagazinePistol10mm");
+            var pipe = ("N14WeaponPistol10mmPipe", "N14MagazinePistol10mm");
+            foreach (var (suffix, first, second) in new[]
+            {
+                ("", nine, ten),
+                ("2", pipe, ten),
+                ("3", nine, pipe),
+                ("4", nine, ten),
+            })
             {
                 var npc = entities.SpawnAttachedTo($"N14MobRaiderPsychoRanged{suffix}", map.GridCoords);
                 var options = entities.GetComponent<LoadoutComponent>(npc).StartingGear!;
                 var pairs = options.Select(id => prototypes.Index<StartingGearPrototype>(id))
                     .Select(gear => (gear.Inhand.Single().Id, gear.Equipment["pocket2"].Id));
-                Assert.That(pairs, Is.EquivalentTo(new[]
-                {
-                    ("N14WeaponPistol9mm", "N14MagazinePistol9mm"),
-                    ("N14WeaponPistol10mm", "N14MagazinePistol10mm"),
-                }));
+                Assert.That(pairs, Is.EquivalentTo(new[] { first, second }), suffix);
                 Assert.That(entities.HasComponent<GunComponent>(npc), Is.False);
                 Assert.That(entities.HasComponent<BasicEntityAmmoProviderComponent>(npc), Is.False);
                 Assert.That(entities.HasComponent<RechargeBasicEntityAmmoComponent>(npc), Is.False);

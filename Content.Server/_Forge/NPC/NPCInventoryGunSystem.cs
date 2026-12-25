@@ -1,5 +1,7 @@
 using Content.Server.NPC.Components;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared._Forge.Weapons.Ranged.Components;
+using Content.Shared._Forge.Weapons.Ranged.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.EntitySystems;
@@ -21,6 +23,7 @@ namespace Content.Server._Forge.NPC;
 internal enum GunReloadKind : byte
 {
     Ready,
+    Unjam,
     Magazine,
     SpeedLoader,
     Round,
@@ -62,6 +65,14 @@ public sealed partial class NPCInventoryGunSystem : EntitySystem
 
         if (_timing.CurTime < ent.Comp.NextShot || ent.Comp.FireRate <= 0f)
         {
+            args.Cancel();
+            return;
+        }
+
+        // A jam can interrupt an active attack while the magazine still has ammunition.
+        if (TryComp<GunConditionComponent>(args.Used.Owner, out var condition) && condition.Jammed)
+        {
+            combat.Status = CombatStatus.NoWeapon;
             args.Cancel();
             return;
         }
@@ -109,6 +120,15 @@ public sealed partial class NPCInventoryGunSystem : EntitySystem
         reload = default;
         if (!TryGetHeldGun(uid, out var gun))
             return false;
+
+        if (TryComp<GunConditionComponent>(gun, out var condition) && condition.Jammed)
+        {
+            if (SharedGunConditionSystem.IsBroken(condition))
+                return false;
+
+            reload = new GunReload(gun, GunReloadKind.Unjam);
+            return true;
+        }
 
         var count = CountAmmo(gun);
         var wielded = TryComp<WieldableComponent>(gun, out var wieldable) && wieldable.Wielded;
@@ -204,6 +224,9 @@ public sealed partial class NPCInventoryGunSystem : EntitySystem
             return false;
 
         var gun = reload.Gun;
+        if (reload.Kind == GunReloadKind.Unjam)
+            return HasComp<GunUnjammingComponent>(uid) || _hands.TryUseItemInHand(uid);
+
         if (reload.Kind == GunReloadKind.Ready)
             return ReadyGun(uid, gun);
 

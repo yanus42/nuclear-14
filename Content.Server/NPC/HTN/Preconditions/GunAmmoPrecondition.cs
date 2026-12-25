@@ -1,4 +1,6 @@
+using Content.Server._Forge.NPC; // #Forge-Change
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared._Forge.Weapons.Ranged.Components; // #Forge-Change
 using Content.Shared.Weapons.Ranged.Events;
 
 namespace Content.Server.NPC.HTN.Preconditions;
@@ -26,7 +28,12 @@ public sealed partial class GunAmmoPrecondition : HTNPrecondition
             return false;
         }
 
-        var ammoEv = new GetAmmoCountEvent { UnspentOnly = true }; // #Forge-Change
+        // #Forge-Change-Start
+        if (_entManager.TryGetComponent<GunConditionComponent>(gunUid, out var condition) && condition.Jammed &&
+            _entManager.HasComponent<NPCInventoryGunComponent>(owner))
+            return false;
+
+        var ammoEv = new GetAmmoCountEvent { UnspentOnly = true }; // #Forge-Change-End
         _entManager.EventBus.RaiseLocalEvent(gunUid, ref ammoEv);
         float percent;
 

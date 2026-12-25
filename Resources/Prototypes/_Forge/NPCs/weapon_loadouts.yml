@@ -176,6 +176,14 @@
 
 - type: startingGear
   abstract: true
+  id: N14NPCSMG10mmPipe
+  inhand:
+  - N14WeaponSMG10mmPipe
+  equipment:
+    pocket2: N14MagazineSMG10mm
+
+- type: startingGear
+  abstract: true
   id: N14NPCSMG10mmChinese
   inhand:
   - N14WeaponSMG10mmChinese
@@ -195,6 +203,14 @@
   id: N14NPCSMG12mm
   inhand:
   - N14WeaponSMG12mm
+  equipment:
+    pocket2: N14MagazineSMG12mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG12mmPipe
+  inhand:
+  - N14WeaponSMG12mmPipe
   equipment:
     pocket2: N14MagazineSMG12mm
 
@@ -532,12 +548,12 @@
   parent: [ N14RaiderBeltGear, RaiderBossGear3, N14NPCSMG9mm ]
 
 - type: startingGear
-  id: N14RaiderBossGear3_SMG10mm
-  parent: [ N14RaiderBeltGear, RaiderBossGear3, N14NPCSMG10mm ]
+  id: N14RaiderBossGear3_SMG10mmPipe
+  parent: [ N14RaiderBeltGear, RaiderBossGear3, N14NPCSMG10mmPipe ]
 
 - type: startingGear
-  id: N14RaiderBossGear4_SMG10mm
-  parent: [ N14RaiderBeltGear, RaiderBossGear4, N14NPCSMG10mm ]
+  id: N14RaiderBossGear4_SMG12mmPipe
+  parent: [ N14RaiderBeltGear, RaiderBossGear4, N14NPCSMG12mmPipe ]
 
 - type: startingGear
   id: N14RaiderBossGear4_SMG9mmCanadian
@@ -596,8 +612,8 @@
   parent: [ N14RaiderBeltGear, RaiderSkrimisherGear3, N14NPCShotgun ]
 
 - type: startingGear
-  id: N14RaiderSkrimisherGear3_ShotgunDoubleBarrel
-  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear3, N14NPCShotgunDoubleBarrel ]
+  id: N14RaiderSkrimisherGear3_ShotgunPipe
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear3, N14NPCShotgunPipe ]
 
 - type: startingGear
   id: N14RaiderSkrimisherGear4_ShotgunLever

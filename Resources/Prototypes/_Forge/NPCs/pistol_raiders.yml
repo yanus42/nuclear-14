@@ -24,6 +24,14 @@
     pocket2: N14MagazinePistol10mm
 
 - type: startingGear
+  abstract: true
+  id: N14RaiderPistol10mmPipe
+  inhand:
+  - N14WeaponPistol10mmPipe
+  equipment:
+    pocket2: N14MagazinePistol10mm
+
+- type: startingGear
   id: N14RaiderPistolGear1_9mm
   parent: [ N14RaiderBeltGear, RaiderPistolGear, N14RaiderPistol9mm ]
 
@@ -32,8 +40,8 @@
   parent: [ N14RaiderBeltGear, RaiderPistolGear, N14RaiderPistol10mm ]
 
 - type: startingGear
-  id: N14RaiderPistolGear2_9mm
-  parent: [ N14RaiderBeltGear, RaiderPistolGear2, N14RaiderPistol9mm ]
+  id: N14RaiderPistolGear2_10mmPipe
+  parent: [ N14RaiderBeltGear, RaiderPistolGear2, N14RaiderPistol10mmPipe ]
 
 - type: startingGear
   id: N14RaiderPistolGear2_10mm
@@ -44,8 +52,8 @@
   parent: [ N14RaiderBeltGear, RaiderPistolGear3, N14RaiderPistol9mm ]
 
 - type: startingGear
-  id: N14RaiderPistolGear3_10mm
-  parent: [ N14RaiderBeltGear, RaiderPistolGear3, N14RaiderPistol10mm ]
+  id: N14RaiderPistolGear3_10mmPipe
+  parent: [ N14RaiderBeltGear, RaiderPistolGear3, N14RaiderPistol10mmPipe ]
 
 - type: startingGear
   id: N14RaiderPistolGear4_9mm
