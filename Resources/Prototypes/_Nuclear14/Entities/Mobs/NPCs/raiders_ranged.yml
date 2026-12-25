@@ -1,88 +1,19 @@
 - type: entity
   name: Psycho Raider
-  parent: N14BaseMobRaider
+  parent: N14BaseMobRaiderPistol #Forge-Change-Start
   id: N14MobRaiderPsychoRanged
   description: Psychopatic raider who will shoot and rob just about anyone.
   components:
-    - type: Gun #Mobs currently cannot bolt a gun, so we have to simulate them firing it
-      minAngle: 6
-      maxAngle: 22.5
-      angleIncrease: 1
-      angleDecay: 4
+    - type: NPCInventoryGun
       fireRate: 1.33
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol10mm/shot1.ogg
-      useKey: false
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol10
-      capacity: 10
-      count: 10
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 10
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
     - type: Loadout
       prototypes:
-        - RaiderPistolGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/Pistols/10mmPIPEpistol.rsi
-        state: inhand-right  # Only part we change, the gun sprite.
+      - N14RaiderPistolGear1_9mm
+      - N14RaiderPistolGear1_10mm #Forge-Change-End
 
 - type: entity
   name: Psycho Raider Boss
-  parent: N14BaseMobRaider
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderBoss
   description: Boss of all those psycho raiders you see around this area. Good luck!
   components:
@@ -90,244 +21,43 @@
       thresholds:
         0: Alive
         175: Dead  # Forge-end
-    - type: Gun
-      minAngle: 10
-      maxAngle: 35
-      angleIncrease: 8
-      angleDecay: 16
-      fireRate: 4
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/SMGs/N14Weapon45SMG/shot1.ogg
-      useKey: false
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol45
-      capacity: 20
-      count: 20
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 20
-      rechargeCooldown: 12
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
+      fireRate: 8.5
+      shotsPerBurst: 3
+      burstCooldown: 0.4
     - type: Loadout
       prototypes:
-        - RaiderBossGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/45SMG.rsi
-        state: inhand-right  # Only part we change, the gun sprite.
+      - N14RaiderBossGear_SMG45
+      - N14RaiderBossGear_SMG10mm #Forge-Change-End
 
 - type: entity
   name: Psycho Raider Hunter
-  parent: N14BaseMobRaider
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderHunter
   description: Psychopatic raider armed with a long rifle. Dangerous at a distance.
   components:
-    - type: Gun
-      minAngle: 4.5
-      maxAngle: 22.5
-      angleIncrease: 1
-      angleDecay: 4
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
       fireRate: 0.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Snipers/N14WeaponPipeRifle/shot1.ogg
-      useKey: false
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge308Rifle
-      capacity: 1
-      count: 1
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 1
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/bullet_insert.ogg
     - type: Loadout
       prototypes:
-        - RaiderHunterGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/piperifle.rsi
-        state: inhand-right # Only part we change, the gun sprite.
+      - N14RaiderHunterGear_Sniper308PipeRifle
+      - N14RaiderHunterGear_SniperHunting #Forge-Change-End
 
 - type: entity
   name: Psycho Raider Skirmisher
-  parent: N14BaseMobRaider
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderSkrimisher
   description: Psychopatic raider armed with a scattergun. Deadly at close range.
   components:
-    - type: Gun
-      minAngle: 34.5
-      maxAngle: 104
-      angleIncrease: 8
-      angleDecay: 16
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
       fireRate: 0.75
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponCaravanShotgun/shot1.ogg
-      useKey: false
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14ShellShotgun20
-      capacity: 2
-      count: 2
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 2
-      rechargeCooldown: 4
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
     - type: Loadout
       prototypes:
-        - RaiderSkrimisherGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/double_shotgun.rsi
-        state: inhand-right # Only part we change, the gun sprite.
+      - N14RaiderSkrimisherGear_ShotgunDoubleBarrel
+      - N14RaiderSkrimisherGear_ShotgunPipe #Forge-Change-End
 
 - type: entity
   name: Fern Private
@@ -342,81 +72,13 @@
       thresholds:
         0: Alive
         125: Dead     # Forge-end
-    - type: Gun
-      minAngle: 4.5
-      maxAngle: 13.5
-      angleIncrease: 8
-      angleDecay: 16
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
       fireRate: 2
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Rifles/N14WeaponOldCarbine/shot1.ogg
-      useKey: false
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge556Rifle
-      capacity: 25
-      count: 25
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 25
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
     - type: Loadout
       prototypes:
-        - FernMercPrivateGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/Rifles/carbine.rsi
-        state: inhand-right  # Only part we change, the gun sprite.
+      - N14FernMercPrivateGear_Rifle556Carbine
+      - N14FernMercPrivateGear_Rifle556Service #Forge-Change-End
 
 - type: entity
   name: Fern Sergeant
@@ -431,81 +93,13 @@
       thresholds:
         0: Alive
         150: Dead # Forge-end
-    - type: Gun
-      minAngle: 34.5
-      maxAngle: 104
-      angleIncrease: 8
-      angleDecay: 16
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
       fireRate: 1
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponAutoShotgun/shot1.ogg
-      useKey: false
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14ShellShotgun12
-      capacity: 8
-      count: 8
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 8
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
     - type: Loadout
       prototypes:
-        - FernMercSergeantGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/combat_shotgun.rsi
-        state: inhand-right  # Only part we change, the gun sprite.
+      - N14FernMercSergeantGear_ShotgunAuto
+      - N14FernMercSergeantGear_ShotgunRiot #Forge-Change-End
 
 - type: entity
   name: Fern Lieutenant
@@ -520,81 +114,14 @@
       thresholds:
         0: Alive
         200: Dead  # Forge-end
-    - type: Gun
-      minAngle: 1.5
-      maxAngle: 13.5
-      angleIncrease: 1
-      angleDecay: 4
-      fireRate: 2.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol12mm/shot1.ogg
-      useKey: false
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol127
-      capacity: 28
-      count: 28
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 28
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
+      fireRate: 8.5
+      shotsPerBurst: 3
     - type: Loadout
       prototypes:
-        - FernMercLieutenantGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/12mmSMG.rsi
-        state: inhand-right  # Only part we change, the gun sprite.
+      - N14FernMercLieutenantGear_SMG12mm
+      - N14FernMercLieutenantGear_SMG12mmAdvanced #Forge-Change-End
 
 - type: entity
   name: Enforcer Trooper
@@ -602,81 +129,14 @@
   id: N14MobEnforcerTrooper
   description: Nothing more than a raider in fancy clothes, wielding a 9mm SMG.
   components:
-    - type: Gun
-      minAngle: 1.5
-      maxAngle: 13.5
-      angleIncrease: 16
-      angleDecay: 16
-      fireRate: 2
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol9mm/shot1.ogg
-      useKey: false
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol9
-      capacity: 30
-      count: 30
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 30
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
+      fireRate: 8.5
+      shotsPerBurst: 3
     - type: Loadout
       prototypes:
-        - EnforcerTrooperGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/9mmSMG.rsi
-        state: inhand-right  # Only part we change, the gun sprite.
+      - N14EnforcerTrooperGear_SMG9mm
+      - N14EnforcerTrooperGear_SMG10mm #Forge-Change-End
 
 - type: entity
   name: Enforcer Warden
@@ -684,81 +144,13 @@
   id: N14MobEnforcerWarden
   description: A raider wearing pre-war law enforcement uniform. One might want to keep distance because he has a riot shotgun!
   components:
-    - type: Gun
-      minAngle: 34.5
-      maxAngle: 156
-      angleIncrease: 8
-      angleDecay: 16
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
       fireRate: 1.25
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponRiotShotgun/shot1.ogg
-      useKey: false
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14ShellShotgun20
-      capacity: 10
-      count: 10
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 10
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
     - type: Loadout
       prototypes:
-        - EnforcerWardenGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/combat_shotgun.rsi
-        state: inhand-right  # Only part we change, the gun sprite.
+      - N14EnforcerWardenGear_ShotgunRiot
+      - N14EnforcerWardenGear_ShotgunAuto #Forge-Change-End
 
 - type: entity
   name: Enforcer Chief
@@ -770,78 +162,10 @@
       thresholds:
         0: Alive
         175: Dead  # Forge-end
-    - type: Gun
-      minAngle: 4.5
-      maxAngle: 13.5
-      angleIncrease: 2
-      angleDecay: 4
+    - type: CombatMode #Forge-Change-Start
+    - type: NPCInventoryGun
       fireRate: 1.25
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Revolvers/N14WeaponRevolverMagnun/shot1.ogg
-      useKey: false
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-    - type: CombatMode
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge44Magnum
-      capacity: 6
-      count: 6
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 6
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
     - type: Loadout
       prototypes:
-        - EnforcerChiefGear
-    - type: Sprite
-      layers: # Long boring part to make sure layering is correct
-      - map: [ "enum.HumanoidVisualLayers.Chest" ]
-      - map: [ "enum.HumanoidVisualLayers.Head" ]
-      - map: [ "enum.HumanoidVisualLayers.Snout" ]
-      - map: [ "enum.HumanoidVisualLayers.Eyes" ]
-      - map: [ "enum.HumanoidVisualLayers.Face" ]
-      - map: [ "enum.HumanoidVisualLayers.RArm" ]
-      - map: [ "enum.HumanoidVisualLayers.LArm" ]
-      - map: [ "enum.HumanoidVisualLayers.RLeg" ]
-      - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - shader: StencilClear
-        sprite: Mobs/Species/Human/parts.rsi
-      - shader: StencilMask
-        map: ["enum.HumanoidVisualLayers.StencilMask"]
-        sprite: Mobs/Customization/masking_helpers.rsi
-        state: unisex_full
-        visible: false
-      - map: ["jumpsuit"]
-      - map: ["enum.HumanoidVisualLayers.LFoot"]
-      - map: ["enum.HumanoidVisualLayers.RFoot"]
-      - map: ["enum.HumanoidVisualLayers.LHand"]
-      - map: ["enum.HumanoidVisualLayers.RHand"]
-      - map: [ "gloves" ]
-      - map: [ "shoes" ]
-      - map: [ "ears" ]
-      - map: [ "innerBelt" ]
-      - map: [ "innerNeck" ]
-      - map: [ "outerClothing" ]
-      - map: [ "eyes" ]
-      - map: [ "belt" ]
-      - map: [ "id" ]
-      - map: [ "neck" ]
-      - map: [ "back" ]
-      - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
-      - map: [ "enum.HumanoidVisualLayers.Hair" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
-      - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "enum.HumanoidVisualLayers.Wings" ]
-      - map: [ "mask" ]
-      - map: [ "head" ]
-      - map: [ "pocket1" ]
-      - map: [ "pocket2" ]
-      - map: ["enum.HumanoidVisualLayers.Handcuffs"]
-        color: "#ffffff"
-        sprite: Objects/Misc/handcuffs.rsi
-        state: body-overlay-2
-        visible: false
-      - sprite: _Nuclear14/Objects/Weapons/Guns/Revolvers/magnum.rsi
-        state: inhand-right  # Only part we change, the gun sprite.
+      - N14EnforcerChiefGear_Revolver44Magnun
+      - N14EnforcerChiefGear_RevolverWebley #Forge-Change-End

@@ -207,7 +207,13 @@ namespace Content.Server.Hands.Systems
         /// <summary>
         /// Throw the player's currently held item.
         /// </summary>
-        public bool ThrowHeldItem(EntityUid player, EntityCoordinates coordinates, float minDistance = 0.1f)
+        // #Forge-Change-Start
+        public bool ThrowHeldItem(
+            EntityUid player,
+            EntityCoordinates coordinates,
+            float minDistance = 0.1f,
+            bool? compensateFriction = null)
+        // #Forge-Change-End
         {
             if (ContainerSystem.IsEntityInContainer(player) ||
                 !TryComp(player, out HandsComponent? hands) ||
@@ -257,7 +263,14 @@ namespace Content.Server.Hands.Systems
             if (IsHolding(player, throwEnt, out _, hands) && !TryDrop(player, throwEnt, handsComp: hands))
                 return false;
 
-            _throwingSystem.TryThrow(ev.ItemUid, ev.Direction, ev.ThrowSpeed, ev.PlayerUid, compensateFriction: !HasComp<LandAtCursorComponent>(ev.ItemUid));
+            // #Forge-Change-Start
+            _throwingSystem.TryThrow(
+                ev.ItemUid,
+                ev.Direction,
+                ev.ThrowSpeed,
+                ev.PlayerUid,
+                compensateFriction: compensateFriction ?? !HasComp<LandAtCursorComponent>(ev.ItemUid));
+            // #Forge-Change-End
 
             return true;
         }

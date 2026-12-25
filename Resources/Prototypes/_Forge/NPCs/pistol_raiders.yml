@@ -1,0 +1,56 @@
+- type: entity
+  abstract: true
+  id: N14BaseMobRaiderPistol
+  parent: N14BaseMobRaiderSupplies
+  components:
+  - type: NPCInventoryGun
+    reloadTime: 2
+
+# Pair each gun with its own spare. The first pocket belongs to the outfit.
+- type: startingGear
+  abstract: true
+  id: N14RaiderPistol9mm
+  inhand:
+  - N14WeaponPistol9mm
+  equipment:
+    pocket2: N14MagazinePistol9mm
+
+- type: startingGear
+  abstract: true
+  id: N14RaiderPistol10mm
+  inhand:
+  - N14WeaponPistol10mm
+  equipment:
+    pocket2: N14MagazinePistol10mm
+
+- type: startingGear
+  id: N14RaiderPistolGear1_9mm
+  parent: [ N14RaiderBeltGear, RaiderPistolGear, N14RaiderPistol9mm ]
+
+- type: startingGear
+  id: N14RaiderPistolGear1_10mm
+  parent: [ N14RaiderBeltGear, RaiderPistolGear, N14RaiderPistol10mm ]
+
+- type: startingGear
+  id: N14RaiderPistolGear2_9mm
+  parent: [ N14RaiderBeltGear, RaiderPistolGear2, N14RaiderPistol9mm ]
+
+- type: startingGear
+  id: N14RaiderPistolGear2_10mm
+  parent: [ N14RaiderBeltGear, RaiderPistolGear2, N14RaiderPistol10mm ]
+
+- type: startingGear
+  id: N14RaiderPistolGear3_9mm
+  parent: [ N14RaiderBeltGear, RaiderPistolGear3, N14RaiderPistol9mm ]
+
+- type: startingGear
+  id: N14RaiderPistolGear3_10mm
+  parent: [ N14RaiderBeltGear, RaiderPistolGear3, N14RaiderPistol10mm ]
+
+- type: startingGear
+  id: N14RaiderPistolGear4_9mm
+  parent: [ N14RaiderBeltGear, RaiderPistolGear4, N14RaiderPistol9mm ]
+
+- type: startingGear
+  id: N14RaiderPistolGear4_10mm
+  parent: [ N14RaiderBeltGear, RaiderPistolGear4, N14RaiderPistol10mm ]

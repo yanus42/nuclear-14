@@ -1,5 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._Forge.NPC; // #Forge-Add
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
 using Content.Server.NPC.Systems;
@@ -93,7 +94,13 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
 
         var range = blackboard.GetValueOrDefault<float>(RangeKey, _entManager);
 
-        if (xform.Coordinates.TryDistance(_entManager, targetCoordinates, out var distance) && distance <= range)
+        // #Forge-Change-Start: replanning an active firefight doesn't need another route to the same visible target.
+        var firing = StopOnLineOfSight &&
+                     _entManager.TryGetComponent<NPCRangedCombatComponent>(owner, out var combat) &&
+                     combat.TargetInLOS && combat.Target == targetCoordinates.EntityId &&
+                     _entManager.HasComponent<NPCInventoryGunComponent>(owner);
+        if (firing || xform.Coordinates.TryDistance(_entManager, targetCoordinates, out var distance) &&
+            distance <= range) // #Forge-Change-End
         {
             // In range
             return (true, new Dictionary<string, object>()

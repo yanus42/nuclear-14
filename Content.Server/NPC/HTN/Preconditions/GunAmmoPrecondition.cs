@@ -26,7 +26,7 @@ public sealed partial class GunAmmoPrecondition : HTNPrecondition
             return false;
         }
 
-        var ammoEv = new GetAmmoCountEvent();
+        var ammoEv = new GetAmmoCountEvent { UnspentOnly = true }; // #Forge-Change
         _entManager.EventBus.RaiseLocalEvent(gunUid, ref ammoEv);
         float percent;
 

@@ -108,16 +108,7 @@ public sealed partial class NPCCombatTacticsSystem : EntitySystem
             if (!_guns.TryGetGun(uid, out weapon, out _))
                 return false;
 
-            // Integrated guns keep their firing distance while recharging between shots.
-            if (!HasComp<RechargeBasicEntityAmmoComponent>(weapon))
-            {
-                var ammo = new GetAmmoCountEvent();
-                RaiseLocalEvent(weapon, ref ammo);
-                if (ammo.Count <= 0)
-                    return false;
-            }
-
-            GetFiringBand(weapon, tactics, out minimum, out maximum);
+            minimum = maximum = 0f;
         }
         else if (TryComp<NPCMeleeCombatComponent>(uid, out var meleeCombat) &&
                  _melee.TryGetWeapon(uid, out weapon, out var melee))
@@ -165,6 +156,27 @@ public sealed partial class NPCCombatTacticsSystem : EntitySystem
         // LOS is checked independently of the combat system's cached flag. Hidden targets use normal pursuit.
         if (!_weather.CanSeeThroughWeather(uid, target) || !_interaction.InRangeUnobstructed(uid, target, distance + 0.1f))
             return false;
+
+        if (ranged)
+        {
+            // Integrated guns keep their firing distance while recharging between shots.
+            if (!HasComp<RechargeBasicEntityAmmoComponent>(weapon))
+            {
+                var ammo = new GetAmmoCountEvent { UnspentOnly = true };
+                RaiseLocalEvent(weapon, ref ammo);
+                if (ammo.Count <= 0)
+                    return false;
+            }
+
+            GetFiringBand(weapon, tactics, out minimum, out maximum);
+            // Leave room to strafe without stepping out of throwing range.
+            if (gunCombat!.TargetInLOS && TryComp<NPCCombatSuppliesComponent>(uid, out var supplies) &&
+                supplies.ThrowRange is { } reach && reach >= supplies.MinThrowDistance + 2f)
+            {
+                minimum = Math.Clamp(minimum, supplies.MinThrowDistance + 0.5f, reach - 1.5f);
+                maximum = Math.Clamp(maximum, minimum + 0.75f, reach - 0.75f);
+            }
+        }
 
         var map = new MapCoordinates(position, xform.MapID);
         var grid = new Entity<MapGridComponent>(gridUid, gridComponent);

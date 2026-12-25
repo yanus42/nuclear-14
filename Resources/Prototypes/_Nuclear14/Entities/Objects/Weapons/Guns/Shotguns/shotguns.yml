@@ -189,6 +189,9 @@
   id: N14WeaponShotgunAuto
   description: "It's a magazine-fed automatic shotgun designed for close quarters combat, uses 12 gauge shells."
   components:
+  - type: NPCWeaponTactics # Forge-Add-Start
+    minimumRange: 2
+    maximumRange: 4 # Forge-Add-End
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/combat_shotgun.rsi
     netsync: false
@@ -343,6 +346,9 @@
   id: N14WeaponShotgunRiot
   description: A compact semiautomatic shotgun used by pre-war police forces, chambered in 20 gauge shells and using a drum magazine.
   components:
+  - type: NPCWeaponTactics # Forge-Add-Start
+    minimumRange: 2
+    maximumRange: 4 # Forge-Add-End
   - type: Clothing
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/riot_shotgun.rsi
     quickEquip: false

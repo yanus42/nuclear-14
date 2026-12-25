@@ -48,7 +48,8 @@ public partial class SharedGunSystem
 
     private void OnRevolverGetAmmoCount(EntityUid uid, RevolverAmmoProviderComponent component, ref GetAmmoCountEvent args)
     {
-        args.Count += GetRevolverCount(component);
+        // #Forge-Change
+        args.Count += args.UnspentOnly ? GetRevolverUnspentCount(component) : GetRevolverCount(component);
         args.Capacity += component.Capacity;
     }
 

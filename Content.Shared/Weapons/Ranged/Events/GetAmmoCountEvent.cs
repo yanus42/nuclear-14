@@ -8,4 +8,5 @@ public struct GetAmmoCountEvent
 {
     public int Count;
     public int Capacity;
+    public bool UnspentOnly; // #Forge-Add
 }

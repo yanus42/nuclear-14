@@ -1,0 +1,59 @@
+- type: entity
+  abstract: true
+  id: N14BaseMobRaiderSupplies
+  parent: N14BaseMobRaiderRanged
+  components:
+  - type: NPCCombatSupplies
+    stashGroup: StashMeds
+    injections:
+      N14StimpakDirty: 0.4
+      N14Stimpak: 0.35
+      N14SuperStimpak: 0.65
+      N14Psycho: 0
+    grenade: N14TinNade
+    throwAfter: 0.9
+    drawTime: 0.4
+    grenadeDrawTime: 0.5
+
+# Listed before the weapon kit to keep its spare rounds in the raider's belt.
+- type: startingGear
+  abstract: true
+  id: N14RaiderBeltGear
+  equipment:
+    belt: N14RaiderCombatBelt
+
+- type: entity
+  parent: ClothingBeltMilitary
+  id: N14RaiderCombatBelt
+  suffix: Raider
+  components:
+  - type: Storage
+    whitelist:
+      tags:
+      - N14TinNade
+      - N14Gladius
+      - CigPack
+      - N14AmmoCell
+      components:
+      - Hypospray
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+  - type: StorageFill
+    contents:
+    - id: N14TinNade
+      prob: 0.15
+    - id: N14StimpakDirty
+      prob: 0.25
+      orGroup: RaiderInjection
+    - id: N14Stimpak
+      prob: 0.1
+      orGroup: RaiderInjection
+    - id: N14Psycho
+      prob: 0.1
+      orGroup: RaiderInjection
+    - id: N14SuperStimpak
+      prob: 0.02
+      orGroup: RaiderInjection
+    - id: N14EmptySlot
+      prob: 0.53
+      orGroup: RaiderInjection

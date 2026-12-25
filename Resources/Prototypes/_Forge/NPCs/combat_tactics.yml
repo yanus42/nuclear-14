@@ -5,5 +5,11 @@
     - !type:HTNPrimitiveTask
       operator: !type:NPCInspectStorageOperator
   - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:NPCUseSupplyOperator
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:NPCReloadGunOperator
+  - tasks:
     - !type:HTNCompoundTask
       task: N14RangedHostileCompound

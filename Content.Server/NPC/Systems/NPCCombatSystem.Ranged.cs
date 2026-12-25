@@ -108,7 +108,7 @@ public sealed partial class NPCCombatSystem
                 continue;
             }
 
-            var ammoEv = new GetAmmoCountEvent();
+            var ammoEv = new GetAmmoCountEvent { UnspentOnly = true }; // #Forge-Change
             RaiseLocalEvent(gunUid, ref ammoEv);
 
             if (ammoEv.Count == 0)

@@ -1,0 +1,808 @@
+# The outfit owns the first pocket. Keep each weapon paired with compatible ammunition.
+- type: startingGear
+  abstract: true
+  id: N14NPCLMG
+  inhand:
+  - N14WeaponLMG
+  equipment:
+    pocket2: LMGMagazine556Rifle
+
+- type: startingGear
+  abstract: true
+  id: N14NPCLMGchinese
+  inhand:
+  - N14WeaponLMGchinese
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - Magazine762AmmoBelt
+
+- type: startingGear
+  abstract: true
+  id: N14NPCLaserPistol
+  inhand:
+  - N14WeaponLaserPistol
+  equipment:
+    pocket2: N14PowerCellSmall
+
+- type: startingGear
+  abstract: true
+  id: N14NPCLaserRevolver
+  inhand:
+  - N14WeaponLaserRevolver
+  equipment:
+    pocket2: N14PowerCellHigh
+
+- type: startingGear
+  abstract: true
+  id: N14NPCLaserRifle
+  inhand:
+  - N14WeaponLaserRifle
+  equipment:
+    pocket2: N14PowerCellHigh
+
+- type: startingGear
+  abstract: true
+  id: N14NPCMinigun
+  inhand:
+  - N14WeaponMinigun
+  equipment:
+    pocket2: N14MagazineMinigun5mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCMinigunAvenger
+  inhand:
+  - N14WeaponMinigunAvenger
+  equipment:
+    pocket2: N14MagazineMinigun5mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCPistol9mmChinese
+  inhand:
+  - N14WeaponPistol9mmChinese
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+    - N14CartridgePistol9
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRevolver44Magnun
+  inhand:
+  - N14WeaponRevolver44Magnun
+  equipment:
+    pocket2: SpeedLoader44
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRevolver44Tribal
+  inhand:
+  - N14WeaponRevolver44Tribal
+  equipment:
+    pocket2: SpeedLoader44
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRevolver44TribalUpgraded
+  inhand:
+  - N14WeaponRevolver44TribalUpgraded
+  equipment:
+    pocket2: SpeedLoader44
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRevolverWebley
+  inhand:
+  - N14WeaponRevolverWebley
+  equipment:
+    pocket2: SpeedLoader44
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRifle556Carbine
+  inhand:
+  - N14WeaponRifle556Carbine
+  equipment:
+    pocket2: LongMagazine556Rifle
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRifle556CarbineOld
+  inhand:
+  - N14WeaponRifle556CarbineOld
+  equipment:
+    pocket2: Magazine556Rifle
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRifle556Service
+  inhand:
+  - N14WeaponRifle556Service
+  equipment:
+    pocket2: Magazine556Rifle
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRifle762Chinese
+  inhand:
+  - N14WeaponRifle762Chinese
+  equipment:
+    pocket2: Magazine762Rifle
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRifle762Marksman
+  inhand:
+  - N14WeaponRifle762Marksman
+  equipment:
+    pocket2: Magazine762Rifle
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRifle762MarksmanChinese
+  inhand:
+  - N14WeaponRifle762MarksmanChinese
+  equipment:
+    pocket2: Magazine308Rifle
+
+- type: startingGear
+  abstract: true
+  id: N14NPCRifle762SKS
+  inhand:
+  - N14WeaponRifle762SKS
+  equipment:
+    pocket2: Magazine762AmmoShort
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG10mm
+  inhand:
+  - N14WeaponSMG10mm
+  equipment:
+    pocket2: N14MagazineSMG10mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG10mmChinese
+  inhand:
+  - N14WeaponSMG10mmChinese
+  equipment:
+    pocket2: N14MagazineSMG10mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG9mmCanadian
+  inhand:
+  - N14WeaponSMG9mmCanadian
+  equipment:
+    pocket2: N14MagazineSMG9mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG12mm
+  inhand:
+  - N14WeaponSMG12mm
+  equipment:
+    pocket2: N14MagazineSMG12mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG12mmAdvanced
+  inhand:
+  - N14WeaponSMG12mmAdvanced
+  equipment:
+    pocket2: N14TopMagazineSMG12mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG12mmAdvancedChinese
+  inhand:
+  - N14WeaponSMG12mmAdvancedChinese
+  equipment:
+    pocket2: N14TopMagazineSMG12mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG45
+  inhand:
+  - N14WeaponSMG45
+  equipment:
+    pocket2: Magazine45SubMachineGun
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSMG9mm
+  inhand:
+  - N14WeaponSMG9mm
+  equipment:
+    pocket2: N14MagazineSMG9mm
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgun
+  inhand:
+  - N14WeaponShotgun
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgunAuto
+  inhand:
+  - N14WeaponShotgunAuto
+  equipment:
+    pocket2: N14MagazineShotgun12
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgunBoomstick
+  inhand:
+  - N14WeaponShotgunBoomstick
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgunCaravan
+  inhand:
+  - N14WeaponShotgunCaravan
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgunChinese
+  inhand:
+  - N14WeaponShotgunChinese
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgunDoubleBarrel
+  inhand:
+  - N14WeaponShotgunDoubleBarrel
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgunLever
+  inhand:
+  - N14WeaponShotgunLever
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+    - N14ShellShotgun20
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgunPipe
+  inhand:
+  - N14WeaponShotgunPipe
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+    - N14ShellShotgun12
+
+- type: startingGear
+  abstract: true
+  id: N14NPCShotgunRiot
+  inhand:
+  - N14WeaponShotgunRiot
+  equipment:
+    pocket2: N14MagazineShotgun20
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniper308LeverRifle
+  inhand:
+  - N14WeaponSniper308LeverRifle
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniper308PipeRifle
+  inhand:
+  - N14WeaponSniper308PipeRifle
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniper308Tribal
+  inhand:
+  - N14WeaponSniper308Tribal
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniper308TribalUpgraded
+  inhand:
+  - N14WeaponSniper308TribalUpgraded
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniper44LeverCarbine
+  inhand:
+  - N14WeaponSniper44LeverCarbine
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+    - N14Cartridge44Magnum
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniper45-70BrushGun
+  inhand:
+  - N14WeaponSniper45-70BrushGun
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+    - N14Cartridge45-70
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniper50AntiMateriel
+  inhand:
+  - N14WeaponSniper50AntiMateriel
+  equipment:
+    pocket2: N14Magazine50AMR
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniper50Pipe
+  inhand:
+  - N14WeaponSniper50Pipe
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14Cartridge50
+    - N14Cartridge50
+    - N14Cartridge50
+    - N14Cartridge50
+    - N14Cartridge50
+    - N14Cartridge50
+
+- type: startingGear
+  abstract: true
+  id: N14NPCSniperHunting
+  inhand:
+  - N14WeaponSniperHunting
+  equipment:
+    belt: ClothingBeltMilitary
+  storage:
+    belt:
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+    - N14Cartridge308Rifle
+
+# Reuse the outfit, including its armor and loot, for either weapon roll.
+- type: startingGear
+  id: N14RaiderBossGear_SMG45
+  parent: [ N14RaiderBeltGear, RaiderBossGear, N14NPCSMG45 ]
+
+- type: startingGear
+  id: N14RaiderBossGear_SMG10mm
+  parent: [ N14RaiderBeltGear, RaiderBossGear, N14NPCSMG10mm ]
+
+- type: startingGear
+  id: N14RaiderBossGear2_SMG12mmAdvanced
+  parent: [ N14RaiderBeltGear, RaiderBossGear2, N14NPCSMG12mmAdvanced ]
+
+- type: startingGear
+  id: N14RaiderBossGear2_SMG12mm
+  parent: [ N14RaiderBeltGear, RaiderBossGear2, N14NPCSMG12mm ]
+
+- type: startingGear
+  id: N14RaiderBossGear3_SMG9mm
+  parent: [ N14RaiderBeltGear, RaiderBossGear3, N14NPCSMG9mm ]
+
+- type: startingGear
+  id: N14RaiderBossGear3_SMG10mm
+  parent: [ N14RaiderBeltGear, RaiderBossGear3, N14NPCSMG10mm ]
+
+- type: startingGear
+  id: N14RaiderBossGear4_SMG10mm
+  parent: [ N14RaiderBeltGear, RaiderBossGear4, N14NPCSMG10mm ]
+
+- type: startingGear
+  id: N14RaiderBossGear4_SMG9mmCanadian
+  parent: [ N14RaiderBeltGear, RaiderBossGear4, N14NPCSMG9mmCanadian ]
+
+- type: startingGear
+  id: N14RaiderHunterGear_Sniper308PipeRifle
+  parent: [ N14RaiderBeltGear, RaiderHunterGear, N14NPCSniper308PipeRifle ]
+
+- type: startingGear
+  id: N14RaiderHunterGear_SniperHunting
+  parent: [ N14RaiderBeltGear, RaiderHunterGear, N14NPCSniperHunting ]
+
+- type: startingGear
+  id: N14RaiderHunterGear2_Sniper45-70BrushGun
+  parent: [ N14RaiderBeltGear, RaiderHunterGear2, N14NPCSniper45-70BrushGun ]
+
+- type: startingGear
+  id: N14RaiderHunterGear2_Sniper308LeverRifle
+  parent: [ N14RaiderBeltGear, RaiderHunterGear2, N14NPCSniper308LeverRifle ]
+
+- type: startingGear
+  id: N14RaiderHunterGear3_SniperHunting
+  parent: [ N14RaiderBeltGear, RaiderHunterGear3, N14NPCSniperHunting ]
+
+- type: startingGear
+  id: N14RaiderHunterGear3_Sniper308PipeRifle
+  parent: [ N14RaiderBeltGear, RaiderHunterGear3, N14NPCSniper308PipeRifle ]
+
+- type: startingGear
+  id: N14RaiderHunterGear4_Sniper44LeverCarbine
+  parent: [ N14RaiderBeltGear, RaiderHunterGear4, N14NPCSniper44LeverCarbine ]
+
+- type: startingGear
+  id: N14RaiderHunterGear4_Sniper308LeverRifle
+  parent: [ N14RaiderBeltGear, RaiderHunterGear4, N14NPCSniper308LeverRifle ]
+
+- type: startingGear
+  id: N14RaiderSkrimisherGear_ShotgunDoubleBarrel
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear, N14NPCShotgunDoubleBarrel ]
+
+- type: startingGear
+  id: N14RaiderSkrimisherGear_ShotgunPipe
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear, N14NPCShotgunPipe ]
+
+- type: startingGear
+  id: N14RaiderSkrimisherGear2_ShotgunDoubleBarrel
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear2, N14NPCShotgunDoubleBarrel ]
+
+- type: startingGear
+  id: N14RaiderSkrimisherGear2_ShotgunCaravan
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear2, N14NPCShotgunCaravan ]
+
+- type: startingGear
+  id: N14RaiderSkrimisherGear3_Shotgun
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear3, N14NPCShotgun ]
+
+- type: startingGear
+  id: N14RaiderSkrimisherGear3_ShotgunDoubleBarrel
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear3, N14NPCShotgunDoubleBarrel ]
+
+- type: startingGear
+  id: N14RaiderSkrimisherGear4_ShotgunLever
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear4, N14NPCShotgunLever ]
+
+- type: startingGear
+  id: N14RaiderSkrimisherGear4_ShotgunCaravan
+  parent: [ N14RaiderBeltGear, RaiderSkrimisherGear4, N14NPCShotgunCaravan ]
+
+- type: startingGear
+  id: N14FernMercPrivateGear_Rifle556Carbine
+  parent: [ FernMercPrivateGear, N14NPCRifle556Carbine ]
+
+- type: startingGear
+  id: N14FernMercPrivateGear_Rifle556Service
+  parent: [ FernMercPrivateGear, N14NPCRifle556Service ]
+
+- type: startingGear
+  id: N14FernMercSergeantGear_ShotgunAuto
+  parent: [ FernMercSergeantGear, N14NPCShotgunAuto ]
+
+- type: startingGear
+  id: N14FernMercSergeantGear_ShotgunRiot
+  parent: [ FernMercSergeantGear, N14NPCShotgunRiot ]
+
+- type: startingGear
+  id: N14FernMercLieutenantGear_SMG12mm
+  parent: [ FernMercLieutenantGear, N14NPCSMG12mm ]
+
+- type: startingGear
+  id: N14FernMercLieutenantGear_SMG12mmAdvanced
+  parent: [ FernMercLieutenantGear, N14NPCSMG12mmAdvanced ]
+
+- type: startingGear
+  id: N14FernMercLieutenantGear1_Sniper45-70BrushGun
+  parent: [ FernMercLieutenantGear1, N14NPCSniper45-70BrushGun ]
+
+- type: startingGear
+  id: N14FernMercLieutenantGear1_Sniper44LeverCarbine
+  parent: [ FernMercLieutenantGear1, N14NPCSniper44LeverCarbine ]
+
+- type: startingGear
+  id: N14EnforcerTrooperGear_SMG9mm
+  parent: [ EnforcerTrooperGear, N14NPCSMG9mm ]
+
+- type: startingGear
+  id: N14EnforcerTrooperGear_SMG10mm
+  parent: [ EnforcerTrooperGear, N14NPCSMG10mm ]
+
+- type: startingGear
+  id: N14EnforcerWardenGear_ShotgunRiot
+  parent: [ EnforcerWardenGear, N14NPCShotgunRiot ]
+
+- type: startingGear
+  id: N14EnforcerWardenGear_ShotgunAuto
+  parent: [ EnforcerWardenGear, N14NPCShotgunAuto ]
+
+- type: startingGear
+  id: N14EnforcerChiefGear_Revolver44Magnun
+  parent: [ EnforcerChiefGear, N14NPCRevolver44Magnun ]
+
+- type: startingGear
+  id: N14EnforcerChiefGear_RevolverWebley
+  parent: [ EnforcerChiefGear, N14NPCRevolverWebley ]
+
+- type: startingGear
+  id: N14TownMilitiaGuardNPC_ShotgunAuto
+  parent: [ TownMilitiaGuardNPC, N14NPCShotgunAuto ]
+
+- type: startingGear
+  id: N14TownMilitiaGuardNPC_ShotgunRiot
+  parent: [ TownMilitiaGuardNPC, N14NPCShotgunRiot ]
+
+- type: startingGear
+  id: N14MBoSKnightNPC_Rifle556Carbine
+  parent: [ MBoSKnightNPC, N14NPCRifle556Carbine ]
+
+- type: startingGear
+  id: N14MBoSKnightNPC_LaserRifle
+  parent: [ MBoSKnightNPC, N14NPCLaserRifle ]
+
+- type: startingGear
+  id: N14WBoSKnightNPC_Rifle556Carbine
+  parent: [ WBoSKnightNPC, N14NPCRifle556Carbine ]
+
+- type: startingGear
+  id: N14WBoSKnightNPC_LaserRifle
+  parent: [ WBoSKnightNPC, N14NPCLaserRifle ]
+
+- type: startingGear
+  id: N14NCRATrooperNPC_Rifle556Service
+  parent: [ NCRATrooperNPC, N14NPCRifle556Service ]
+
+- type: startingGear
+  id: N14NCRATrooperNPC_Rifle556CarbineOld
+  parent: [ NCRATrooperNPC, N14NPCRifle556CarbineOld ]
+
+- type: startingGear
+  id: N14CaravanMercNPC_SMG9mm
+  parent: [ CaravanMercNPC, N14NPCSMG9mm ]
+
+- type: startingGear
+  id: N14CaravanMercNPC_SMG10mm
+  parent: [ CaravanMercNPC, N14NPCSMG10mm ]
+
+- type: startingGear
+  id: N14TribalSkirmisherNPC_Revolver44Tribal
+  parent: [ TribalSkirmisherNPC, N14NPCRevolver44Tribal ]
+
+- type: startingGear
+  id: N14TribalSkirmisherNPC_Revolver44TribalUpgraded
+  parent: [ TribalSkirmisherNPC, N14NPCRevolver44TribalUpgraded ]
+
+- type: startingGear
+  id: N14TribalWarriorHunterGear_Sniper308Tribal
+  parent: [ TribalWarriorHunterGear, N14NPCSniper308Tribal ]
+
+- type: startingGear
+  id: N14TribalWarriorHunterGear_Sniper308TribalUpgraded
+  parent: [ TribalWarriorHunterGear, N14NPCSniper308TribalUpgraded ]
+
+- type: startingGear
+  id: N14TribalWarriorBerserkGear_ShotgunDoubleBarrel
+  parent: [ TribalWarriorBerserkGear, N14NPCShotgunDoubleBarrel ]
+
+- type: startingGear
+  id: N14TribalWarriorBerserkGear_ShotgunBoomstick
+  parent: [ TribalWarriorBerserkGear, N14NPCShotgunBoomstick ]
+
+- type: startingGear
+  id: N14TribalWarriorElderGear_LaserRevolver
+  parent: [ TribalWarriorElderGear, N14NPCLaserRevolver ]
+
+- type: startingGear
+  id: N14TribalWarriorElderGear_LaserPistol
+  parent: [ TribalWarriorElderGear, N14NPCLaserPistol ]
+
+- type: startingGear
+  id: N14RaiderPowerArmorBossNPC_Minigun
+  parent: [ RaiderPowerArmorBossNPC, N14NPCMinigun ]
+
+- type: startingGear
+  id: N14RaiderPowerArmorBossNPC_MinigunAvenger
+  parent: [ RaiderPowerArmorBossNPC, N14NPCMinigunAvenger ]
+
+- type: startingGear
+  id: N14MercenaryHeavySniperNPC_Sniper50Pipe
+  parent: [ MercenaryHeavySniperNPC, N14NPCSniper50Pipe ]
+
+- type: startingGear
+  id: N14MercenaryHeavySniperNPC_Sniper50AntiMateriel
+  parent: [ MercenaryHeavySniperNPC, N14NPCSniper50AntiMateriel ]
+
+- type: startingGear
+  id: N14ChinesePistolGear_Pistol9mmChinese
+  parent: [ ChinesePistolGear, N14NPCPistol9mmChinese ]
+
+- type: startingGear
+  id: N14ChinesePistolGear_Pistol9mm
+  parent: [ ChinesePistolGear, N14RaiderPistol9mm ]
+
+- type: startingGear
+  id: N14ChineseRifleSKSGear_Rifle762SKS
+  parent: [ ChineseRifleSKSGear, N14NPCRifle762SKS ]
+
+- type: startingGear
+  id: N14ChineseRifleSKSGear_Rifle762Chinese
+  parent: [ ChineseRifleSKSGear, N14NPCRifle762Chinese ]
+
+- type: startingGear
+  id: N14ChineseShotgunGear_ShotgunChinese
+  parent: [ ChineseShotgunGear, N14NPCShotgunChinese ]
+
+- type: startingGear
+  id: N14ChineseShotgunGear_Shotgun
+  parent: [ ChineseShotgunGear, N14NPCShotgun ]
+
+- type: startingGear
+  id: N14ChineseAssaultRifleGear_Rifle762Chinese
+  parent: [ ChineseAssaultRifleGear, N14NPCRifle762Chinese ]
+
+- type: startingGear
+  id: N14ChineseAssaultRifleGear_Rifle762SKS
+  parent: [ ChineseAssaultRifleGear, N14NPCRifle762SKS ]
+
+- type: startingGear
+  id: N14ChineseSniperRifleGear_Rifle762MarksmanChinese
+  parent: [ ChineseSniperRifleGear, N14NPCRifle762MarksmanChinese ]
+
+- type: startingGear
+  id: N14ChineseSniperRifleGear_Rifle762Marksman
+  parent: [ ChineseSniperRifleGear, N14NPCRifle762Marksman ]
+
+- type: startingGear
+  id: N14ChineseSMGAdvancedGear_SMG12mmAdvancedChinese
+  parent: [ ChineseSMGAdvancedGear, N14NPCSMG12mmAdvancedChinese ]
+
+- type: startingGear
+  id: N14ChineseSMGAdvancedGear_SMG10mmChinese
+  parent: [ ChineseSMGAdvancedGear, N14NPCSMG10mmChinese ]
+
+- type: startingGear
+  id: N14ChinesePowerArmorGear_LMGchinese
+  parent: [ ChinesePowerArmorGear, N14NPCLMGchinese ]
+
+- type: startingGear
+  id: N14ChinesePowerArmorGear_LMG
+  parent: [ ChinesePowerArmorGear, N14NPCLMG ]

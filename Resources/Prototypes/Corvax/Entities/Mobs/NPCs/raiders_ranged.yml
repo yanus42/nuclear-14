@@ -1,16 +1,9 @@
-# Shared ranged defaults. Gun visual via NpcGunSprite (clientside overlay),
-# so NPC hands stay free for HTN shooting / recharge.
 - type: entity
   abstract: true
   id: N14BaseMobRaiderRanged
   parent: N14BaseMobRaider
   components:
-  - type: CombatMode
-  - type: Gun
-    useKey: false
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
+  - type: CombatMode #Forge-Change
 
 - type: entity
   abstract: true
@@ -18,11 +11,9 @@
   parent: N14BaseMobRaiderGhoul
   components:
   - type: CombatMode
-  - type: Gun
-    useKey: false
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
+  - type: HTN #Forge-Change-Start
+    rootTask:
+      task: ForgeHumanoidCombatCompound #Forge-Change-End
 
 - type: entity
   abstract: true
@@ -30,11 +21,9 @@
   parent: N14BaseMobRaiderGhoulGlowing
   components:
   - type: CombatMode
-  - type: Gun
-    useKey: false
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
+  - type: HTN #Forge-Change-Start
+    rootTask:
+      task: ForgeHumanoidCombatCompound #Forge-Change-End
 
 #MARK: Рейдеры племенные
 - type: entity
@@ -44,29 +33,12 @@
   suffix: Рейдер
   description: Племенной, кто носит огнестрельное оружие, он убьёт любого не из его племени.
   components:
-    - type: Gun
-      minAngle: 4
-      maxAngle: 20
-      angleIncrease: 1
-      angleDecay: 4
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 1
-      soundGunshot:
-        collection: N14RevolverMagnunGunshot
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge762Rifle
-      capacity: 3
-      count: 3
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 3
-      rechargeCooldown: 1
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
     - type: Loadout
       prototypes:
-        - TribalSkirmisherNPC
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Revolvers/tribalrevolver1.rsi
-      state: inhand-right
+      - N14TribalSkirmisherNPC_Revolver44Tribal
+      - N14TribalSkirmisherNPC_Revolver44TribalUpgraded #Forge-Change-End
 
 - type: entity
   name: Дикий племенной охотник
@@ -75,29 +47,12 @@
   suffix: Рейдер
   description: Племенной, кто носит огнестрельное оружие, он убьёт любого не из его племени.
   components:
-    - type: Gun
-      minAngle: 4
-      maxAngle: 20
-      angleIncrease: 1
-      angleDecay: 4
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 0.5
-      soundGunshot:
-        collection: N14BrushGunGunshot
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge44Magnum
-      capacity: 2
-      count: 2
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 2
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
     - type: Loadout
       prototypes:
-        - TribalWarriorHunterGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/tribalhuntstick.rsi
-      state: inhand-right
+      - N14TribalWarriorHunterGear_Sniper308Tribal
+      - N14TribalWarriorHunterGear_Sniper308TribalUpgraded #Forge-Change-End
 
 - type: entity
   name: Дикий племенной берсерк
@@ -106,28 +61,12 @@
   suffix: Рейдер
   description: Племенной, кто носит огнестрельное оружие, он убьёт любого не из его племени.
   components:
-    - type: Gun
-      minAngle: 34.5
-      maxAngle: 104
-      angleIncrease: 8
-      angleDecay: 16
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 0.75
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponDoubleBarrelShotgun/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14ShellShotgun20
-      capacity: 2
-      count: 2
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 2
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
     - type: Loadout
       prototypes:
-        - TribalWarriorBerserkGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/double_shotgun.rsi
-      state: inhand-right
+      - N14TribalWarriorBerserkGear_ShotgunDoubleBarrel
+      - N14TribalWarriorBerserkGear_ShotgunBoomstick #Forge-Change-End
 
 - type: entity
   name: Дикий племенной старейшина
@@ -136,29 +75,12 @@
   suffix: Рейдер
   description: Племенной, кто носит огнестрельное оружие, он убьёт любого не из его племени.
   components:
-    - type: Gun
-      minAngle: 9
-      maxAngle: 18
-      angleIncrease: 3
-      angleDecay: 4
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 1
-      soundGunshot:
-        collection: N14RechargerRifleGunshot
-    - type: BasicEntityAmmoProvider
-      proto: BulletLaser
-      capacity: 9
-      count: 9
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 9
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
     - type: Loadout
       prototypes:
-        - TribalWarriorElderGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Battery/laser_revolver.rsi
-      state: inhand-right
+      - N14TribalWarriorElderGear_LaserRevolver
+      - N14TribalWarriorElderGear_LaserPistol #Forge-Change-End
 
 #MARK: Рейдеры
 
@@ -173,61 +95,27 @@
       thresholds:
         0: Alive
         250: Dead
-    - type: Gun
-      minAngle: 0
-      maxAngle: 20
-      angleIncrease: 2
-      angleDecay: 20
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 8
-      soundGunshot:
-        collection: N14MinigunGunshot
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol5
-      capacity: 50
-      count: 50
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 50
-      rechargeCooldown: 10
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
+      reloadTime: 5
     - type: Loadout
       prototypes:
-        - RaiderPowerArmorBossNPC
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Heavy/minigun.rsi
-      state: inhand-right
+      - N14RaiderPowerArmorBossNPC_Minigun
+      - N14RaiderPowerArmorBossNPC_MinigunAvenger #Forge-Change-End
 
 - type: entity
   name: рейдер охотник
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderHunter2
   suffix: Рейдер, снайперский
   description: Рейдер, вооружённый длинной винтовкой. Опасен на расстоянии.
   components:
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 0.5
     - type: Loadout
       prototypes:
-      - RaiderHunterGear2
-    - type: Gun
-      minAngle: 4.5
-      maxAngle: 22.5
-      angleIncrease: 1
-      angleDecay: 4
-      fireRate: 0.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Snipers/N14WeaponSniperHunting/shot4.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge45-70
-      capacity: 1
-      count: 1
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 3
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/bullet_insert.ogg
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/brushgun.rsi
-      state: inhand-right
+      - N14RaiderHunterGear2_Sniper45-70BrushGun
+      - N14RaiderHunterGear2_Sniper308LeverRifle #Forge-Change-End
 
 - type: entity
   name: рейдер охотник
@@ -236,316 +124,156 @@
   suffix: Рейдер, снайперский
   description: Рейдер, вооружённый длинной винтовкой. Опасен на расстоянии.
   components:
-  - type: Loadout
-    prototypes:
-    - RaiderHunterGear3
+    - type: Loadout #Forge-Change-Start
+      prototypes:
+      - N14RaiderHunterGear3_SniperHunting
+      - N14RaiderHunterGear3_Sniper308PipeRifle #Forge-Change-End
 
 - type: entity
   name: рейдер охотник
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderHunter4
   suffix: Рейдер, снайперский
   description: Рейдер, вооружённый длинной винтовкой. Опасен на расстоянии.
   components:
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 0.5
     - type: Loadout
       prototypes:
-      - RaiderHunterGear4
-    - type: Gun
-      minAngle: 4.5
-      maxAngle: 22.5
-      angleIncrease: 1
-      angleDecay: 4
-      fireRate: 0.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Snipers/N14WeaponLeverCarbine/shot2.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge44Magnum
-      capacity: 1
-      count: 1
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/bullet_insert.ogg
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/levercarbine.rsi
-      state: inhand-right
+      - N14RaiderHunterGear4_Sniper44LeverCarbine
+      - N14RaiderHunterGear4_Sniper308LeverRifle #Forge-Change-End
 
 - type: entity
   name: рейдер
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderSkrimisher2
   suffix: Рейдер, дробь
   description: Рейдер, вооружённый дробовиком. Смертельно опасен на близкой дистанции.
   components:
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 0.8
     - type: Loadout
       prototypes:
-      - RaiderSkrimisherGear2
-    - type: Gun
-      minAngle: 34.5
-      maxAngle: 104
-      angleIncrease: 8
-      angleDecay: 16
-      fireRate: 0.8
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponDoubleBarrelShotgun/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14ShellShotgun12
-      capacity: 1
-      count: 1
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 4
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/double_shotgun.rsi
-      state: inhand-right
+      - N14RaiderSkrimisherGear2_ShotgunDoubleBarrel
+      - N14RaiderSkrimisherGear2_ShotgunCaravan #Forge-Change-End
 
 - type: entity
   name: рейдер
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderSkrimisher3
   suffix: Рейдер, дробь
   description: Рейдер, вооружённый дробовиком. Смертельно опасен на близкой дистанции.
   components:
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 0.5
     - type: Loadout
       prototypes:
-      - RaiderSkrimisherGear3
-    - type: Gun
-      minAngle: 34.5
-      maxAngle: 104
-      angleIncrease: 8
-      angleDecay: 16
-      fireRate: 0.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponShotgun/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14ShellShotgun12
-      capacity: 3
-      count: 3
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 3
-      rechargeCooldown: 5
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/shortpump.rsi
-      state: inhand-right
+      - N14RaiderSkrimisherGear3_Shotgun
+      - N14RaiderSkrimisherGear3_ShotgunDoubleBarrel #Forge-Change-End
 
 - type: entity
   name: рейдер
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderSkrimisher4
   suffix: Рейдер, дробь
   description: Рейдер, вооружённый дробовиком. Смертельно опасен на близкой дистанции.
   components:
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 0.6
     - type: Loadout
       prototypes:
-      - RaiderSkrimisherGear4
-    - type: Gun
-      minAngle: 34.5
-      maxAngle: 104
-      angleIncrease: 8
-      angleDecay: 16
-      fireRate: 0.6
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponShotgun/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14ShellShotgun20
-      capacity: 3
-      count: 3
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 3
-      rechargeCooldown: 5
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/lever_shotgun.rsi
-      state: inhand-right
+      - N14RaiderSkrimisherGear4_ShotgunLever
+      - N14RaiderSkrimisherGear4_ShotgunCaravan #Forge-Change-End
 
 - type: entity
   name: рейдер
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderPistol #Forge-Change-Start
   id: N14MobRaiderPsychoRanged2
   suffix: Рейдер, пистолетный
   description: Он здесь чтобы ограбить тебя.
   components:
+    - type: NPCInventoryGun
+      fireRate: 1.5
     - type: Loadout
       prototypes:
-      - RaiderPistolGear2
-    - type: Gun #Mobs currently cannot bolt a gun, so we have to simulate them firing it
-      minAngle: 8
-      maxAngle: 24
-      angleIncrease: 2
-      angleDecay: 8
-      fireRate: 1.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol9mm/shot4.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol9
-      capacity: 12
-      count: 12
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 12
-      rechargeCooldown: 11
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Pistols/9mm.rsi
-      state: inhand-right
+      - N14RaiderPistolGear2_9mm
+      - N14RaiderPistolGear2_10mm #Forge-Change-End
 
 - type: entity
   name: рейдер
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderPistol #Forge-Change-Start
   id: N14MobRaiderPsychoRanged3
   suffix: Рейдер, пистолетный
   description: Он здесь чтобы ограбить тебя.
   components:
+    - type: NPCInventoryGun
+      fireRate: 3
     - type: Loadout
       prototypes:
-      - RaiderPistolGear3
-    - type: Gun #Mobs currently cannot bolt a gun, so we have to simulate them firing it
-      minAngle: 2
-      maxAngle: 12
-      angleIncrease: 1
-      angleDecay: 4
-      fireRate: 3
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol22lr/shot3.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol22
-      capacity: 18
-      count: 18
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 18
-      rechargeCooldown: 10
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
-    - type: NpcGunSprite
-      sprite: Objects/Weapons/Guns/Pistols/cobra.rsi
-      state: inhand-right
+      - N14RaiderPistolGear3_9mm
+      - N14RaiderPistolGear3_10mm #Forge-Change-End
 
 - type: entity
   name: рейдер
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderPistol #Forge-Change-Start
   id: N14MobRaiderPsychoRanged4
   suffix: Рейдер, пистолетный
   description: Он здесь чтобы ограбить тебя.
   components:
+    - type: NPCInventoryGun
+      fireRate: 3
     - type: Loadout
       prototypes:
-      - RaiderPistolGear4
-    - type: Gun #Mobs currently cannot bolt a gun, so we have to simulate them firing it
-      minAngle: 4
-      maxAngle: 20
-      angleIncrease: 2
-      angleDecay: 8
-      fireRate: 3
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Revolvers/N14WeaponRevolver9mm/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol9
-      capacity: 6
-      count: 6
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 6
-      rechargeCooldown: 6
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Revolvers/small_revolver.rsi
-      state: inhand-right
+      - N14RaiderPistolGear4_9mm
+      - N14RaiderPistolGear4_10mm #Forge-Change-End
 
 - type: entity
   name: главарь рейдеров
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderBoss2
   suffix: Рейдер, мини-босс
   description: Главная шишка среди всех местных рейдеров.
   components:
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 8.5
+      shotsPerBurst: 4
+      burstCooldown: 0.3
     - type: Loadout
       prototypes:
-      - RaiderBossGear2
-    - type: NpcGunSprite
-      sprite: _Misfit/Objects/Weapons/Guns/SMGs/p90.rsi
-      state: inhand-right
-    - type: Gun
-      minAngle: 10
-      maxAngle: 30
-      angleIncrease: 4
-      angleDecay: 20
-      fireRate: 5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol9mm/shot2.ogg
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol9
-      capacity: 30
-      count: 30
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 30
-      rechargeCooldown: 10
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
+      - N14RaiderBossGear2_SMG12mmAdvanced
+      - N14RaiderBossGear2_SMG12mm #Forge-Change-End
 
 - type: entity
   name: главарь рейдеров
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderBoss3
   suffix: Рейдер, мини-босс
   description: Главная шишка среди всех местных рейдеров.
   components:
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 8.5
+      shotsPerBurst: 4
+      burstCooldown: 0.25
     - type: Loadout
       prototypes:
-      - RaiderBossGear3
-    - type: NpcGunSprite
-      sprite: _Misfit/Objects/Weapons/Guns/SMGs/american180.rsi
-      state: inhand-right
-    - type: Gun
-      minAngle: 10
-      maxAngle: 30
-      angleIncrease: 4
-      angleDecay: 20
-      fireRate: 7
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol22lr/shot1.ogg
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol22
-      capacity: 50
-      count: 50
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 50
-      rechargeCooldown: 10
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
+      - N14RaiderBossGear3_SMG9mm
+      - N14RaiderBossGear3_SMG10mm #Forge-Change-End
 
 - type: entity
   name: главарь рейдеров
-  parent: N14BaseMobRaiderRanged
+  parent: N14BaseMobRaiderSupplies #Forge-Change
   id: N14MobRaiderBoss4
   suffix: Рейдер, мини-босс
   description: Главная шишка среди всех местных рейдеров.
   components:
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 8.5
+      shotsPerBurst: 3
     - type: Loadout
       prototypes:
-      - RaiderBossGear4
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/10mmSMG.rsi
-      state: inhand-right
-    - type: Gun
-      minAngle: 10
-      maxAngle: 40
-      angleIncrease: 10
-      angleDecay: 20
-      fireRate: 3
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol10mm/shot1.ogg
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol10
-      capacity: 20
-      count: 20
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 20
-      rechargeCooldown: 10
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
+      - N14RaiderBossGear4_SMG10mm
+      - N14RaiderBossGear4_SMG9mmCanadian #Forge-Change-End
+
 #MARK: Наёмники
 
 - type: entity
@@ -559,28 +287,12 @@
       thresholds:
         0: Alive
         150: Dead
-    - type: Gun
-      minAngle: 0
-      maxAngle: 10
-      angleIncrease: 1
-      angleDecay: 4
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 1
-      soundGunshot:
-        collection: N14PipeRifleGunshot
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge50
-      capacity: 1
-      count: 1
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 3
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
     - type: Loadout
       prototypes:
-        - MercenaryHeavySniperNPC
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/50piperifle.rsi
-      state: inhand-right
+      - N14MercenaryHeavySniperNPC_Sniper50Pipe
+      - N14MercenaryHeavySniperNPC_Sniper50AntiMateriel #Forge-Change-End
 
 - type: entity
   name: наёмник лейтенант
@@ -593,28 +305,12 @@
       thresholds:
         0: Alive
         200: Dead
-    - type: Gun
-      minAngle: 1
-      maxAngle: 10
-      angleIncrease: 1
-      angleDecay: 4
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 2
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Snipers/N14WeaponBrushGun/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge45-70
-      capacity: 10
-      count: 10
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 10
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
     - type: Loadout
       prototypes:
-        - FernMercLieutenantGear1
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/brushgun.rsi
-      state: inhand-right
+      - N14FernMercLieutenantGear1_Sniper45-70BrushGun
+      - N14FernMercLieutenantGear1_Sniper44LeverCarbine #Forge-Change-End
 
 #MARK: Китайцы
 
@@ -625,28 +321,12 @@
   suffix: Рейдер, китай
   description:
   components:
-    - type: Gun #Mobs currently cannot bolt a gun, so we have to simulate them firing it
-      minAngle: 6
-      maxAngle: 22.5
-      angleIncrease: 1
-      angleDecay: 4
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 1.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol9mm/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol9
-      capacity: 10
-      count: 10
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 10
-      rechargeCooldown: 1
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
     - type: Loadout
       prototypes:
-        - ChinesePistolGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Pistols/chinesepistol.rsi
-      state: inhand-right
+      - N14ChinesePistolGear_Pistol9mmChinese
+      - N14ChinesePistolGear_Pistol9mm #Forge-Change-End
 
 - type: entity
   name: захватчик стрелок
@@ -662,28 +342,12 @@
       thresholds:
         0: Alive
         125: Dead
-    - type: Gun
-      minAngle: 4.5
-      maxAngle: 13.5
-      angleIncrease: 8
-      angleDecay: 16
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 1.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Rifles/N14WeaponMarksman/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge762Rifle
-      capacity: 20
-      count: 20
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 20
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
     - type: Loadout
       prototypes:
-        - ChineseRifleSKSGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Rifles/chinesecarbine.rsi
-      state: wielded-inhand-right
+      - N14ChineseRifleSKSGear_Rifle762SKS
+      - N14ChineseRifleSKSGear_Rifle762Chinese #Forge-Change-End
 
 - type: entity
   name: захватчик боевик
@@ -699,28 +363,12 @@
       thresholds:
         0: Alive
         150: Dead # Forge-end
-    - type: Gun
-      minAngle: 34.5
-      maxAngle: 104
-      angleIncrease: 8
-      angleDecay: 16
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 1
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponShotgun/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14ShellShotgun12
-      capacity: 8
-      count: 8
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 8
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
     - type: Loadout
       prototypes:
-        - ChineseShotgunGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/chinese_shotgun.rsi
-      state: wielded-inhand-right
+      - N14ChineseShotgunGear_ShotgunChinese
+      - N14ChineseShotgunGear_Shotgun #Forge-Change-End
 
 - type: entity
   name: захватчик штурмовик
@@ -736,28 +384,12 @@
       thresholds:
         0: Alive
         150: Dead
-    - type: Gun
-      minAngle: 4.5
-      maxAngle: 13.5
-      angleIncrease: 8
-      angleDecay: 16
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 2.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Rifles/N14WeaponChineseRifle/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge762Rifle
-      capacity: 30
-      count: 30
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 30
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
     - type: Loadout
       prototypes:
-        - ChineseAssaultRifleGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Rifles/chineserifle.rsi
-      state: wielded-inhand-right
+      - N14ChineseAssaultRifleGear_Rifle762Chinese
+      - N14ChineseAssaultRifleGear_Rifle762SKS #Forge-Change-End
 
 - type: entity
   name: захватчик снайпер
@@ -766,28 +398,12 @@
   suffix: Рейдер, китай
   description:
   components:
-    - type: Gun
-      minAngle: 4.5
-      maxAngle: 16.5
-      angleIncrease: 1
-      angleDecay: 4
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 1.5
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Snipers/N14WeaponSniperHunting/shot1.ogg
-    - type: BasicEntityAmmoProvider
-      proto: N14Cartridge308Rifle
-      capacity: 4
-      count: 4
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 4
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/Weapons/Guns/MagIn/bullet_insert.ogg
     - type: Loadout
       prototypes:
-        - ChineseSniperRifleGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/Rifles/chinesemarksman.rsi
-      state: wielded-inhand-right
+      - N14ChineseSniperRifleGear_Rifle762MarksmanChinese
+      - N14ChineseSniperRifleGear_Rifle762Marksman #Forge-Change-End
 
 - type: entity
   name: захватчик профессионал
@@ -812,31 +428,13 @@
       thresholds:
         0: Alive
         200: Dead  # Forge-end
-    - type: Gun
-      minAngle: 1.5
-      maxAngle: 13.5
-      angleIncrease: 1
-      angleDecay: 4
-      fireRate: 3
-      soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol12mm/shot1.ogg
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol127
-      capacity: 28
-      count: 28
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 28
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
+    - type: NPCInventoryGun #Forge-Change-Start
+      fireRate: 8.5
+      shotsPerBurst: 3
     - type: Loadout
       prototypes:
-        - ChineseSMGAdvancedGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/chineseadvanceSMG.rsi
-      state: wielded-inhand-right
+      - N14ChineseSMGAdvancedGear_SMG12mmAdvancedChinese
+      - N14ChineseSMGAdvancedGear_SMG10mmChinese #Forge-Change-End
 
 - type: entity
   name: тяжёлый захватчик
@@ -858,29 +456,10 @@
       slope: 2
     - type: RadiationReceiver
     - type: RadiationHealing
-    - type: Gun
-      minAngle: 0
-      maxAngle: 20
-      angleIncrease: 2
-      angleDecay: 8
+    - type: NPCInventoryGun #Forge-Change-Start
       fireRate: 7.5
-      soundGunshot:
-        path: /Audio/_Nuclear14/Weapons/Guns/LMGs/N14WeaponLMG/shot1.ogg
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-    - type: BasicEntityAmmoProvider
-      proto: N14CartridgePistol10
-      capacity: 50
-      count: 50
-    - type: RechargeBasicEntityAmmo
-      rechargeAmount: 50
-      rechargeCooldown: 10
-      rechargeSound:
-        path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
+      reloadTime: 5
     - type: Loadout
       prototypes:
-        - ChinesePowerArmorGear
-    - type: NpcGunSprite
-      sprite: _Nuclear14/Objects/Weapons/Guns/LMGs/chineselmg.rsi
-      state: inhand-right
+      - N14ChinesePowerArmorGear_LMGchinese
+      - N14ChinesePowerArmorGear_LMG #Forge-Change-End
